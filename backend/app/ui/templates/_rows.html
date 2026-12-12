@@ -1,0 +1,14 @@
+{% for r in rows %}
+<tr class="sev-{{ r.severity }}">
+  <td><span class="sev {{ r.severity }}">{{ r.severity|upper }}</span></td>
+  <td><a href="/ui/incidents/{{ r.id }}">{{ r.title }}</a>{% if r.replay %} <span class="tag replay">REPLAY</span>{% endif %}<div class="muted small">{{ r.id }} · {{ r.category }}</div></td>
+  <td class="small">{{ (r.entities.ips + r.entities.users)|join(", ") }}</td>
+  <td>{{ r.stages }}</td>
+  <td><span class="tag {{ r.analysis_status }}">{{ r.analysis_status }}</span></td>
+  <td>{% if r.pending_approvals %}<b class="pending">{{ r.pending_approvals }}</b>{% else %}–{% endif %}</td>
+  <td>{{ r.status }}</td>
+  <td class="small">{{ r.last_seen[:19]|replace("T", " ") }}</td>
+</tr>
+{% else %}
+<tr><td colspan="8" class="muted">No incidents yet. Run a scenario (make demo-attack) or replay one (make demo-replay S=S4).</td></tr>
+{% endfor %}

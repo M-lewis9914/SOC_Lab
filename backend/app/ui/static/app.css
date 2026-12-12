@@ -1,0 +1,53 @@
+:root { --bg:#0f1318; --panel:#171c23; --line:#283039; --text:#d9dee5; --muted:#8a95a3; --accent:#4fa3ff;
+  --low:#5b8def; --medium:#e5b93c; --high:#f2804a; --critical:#e5484d; --ok:#3fb27f; --warn:#d9a43a; --bad:#e5484d;
+  font-family: Inter, "Segoe UI", system-ui, sans-serif; font-size: 14px; }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--text); }
+a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:underline; }
+.topbar { display:flex; align-items:center; gap:18px; padding:10px 18px; background:#0b0e12; border-bottom:1px solid var(--line); position:sticky; top:0; z-index:5; flex-wrap:wrap; }
+.brand { font-weight:700; color:var(--text); } .lab { font-size:10px; background:var(--warn); color:#111; padding:1px 5px; border-radius:3px; margin-left:4px; }
+nav a { margin-right:14px; color:var(--muted); } .me { margin-left:auto; display:flex; gap:10px; align-items:center; }
+.badges { display:flex; gap:6px; flex-wrap:wrap; }
+.badge { font-size:11px; padding:2px 8px; border-radius:10px; border:1px solid var(--line); }
+.badge.ok { color:var(--ok); border-color:var(--ok); } .badge.warn { color:var(--warn); border-color:var(--warn); } .badge.bad { color:#fff; background:var(--bad); border-color:var(--bad); }
+main { padding:18px; max-width:1500px; margin:0 auto; }
+.card { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:14px 16px; margin-bottom:14px; }
+.card.narrow { max-width:380px; margin:60px auto; } .card h2, .card h3 { margin:0 0 10px; } h4 { margin:12px 0 4px; }
+.grid { display:grid; grid-template-columns: minmax(0,1.3fr) minmax(0,1fr); gap:14px; } @media (max-width:1100px) { .grid { grid-template-columns:1fr; } }
+.row { display:flex; align-items:center; gap:10px; } .between { justify-content:space-between; } .gap { gap:8px; margin-top:6px; flex-wrap:wrap; }
+.stack-right { display:flex; flex-direction:column; gap:6px; }
+.muted { color:var(--muted); } .small { font-size:12px; } .mono { font-family: ui-monospace, Consolas, monospace; } .wrap { word-break:break-all; }
+table { width:100%; border-collapse:collapse; } th, td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+th { color:var(--muted); font-weight:600; font-size:12px; }
+tr.hl td { background:#2b3a52; transition: background .3s; }
+.sev { font-size:11px; font-weight:700; padding:2px 7px; border-radius:4px; color:#111; text-transform:uppercase; }
+.sev.low { background:var(--low); color:#fff; } .sev.medium { background:var(--medium); } .sev.high { background:var(--high); } .sev.critical { background:var(--critical); color:#fff; }
+.card.head.sev-critical { border-left:4px solid var(--critical); } .card.head.sev-high { border-left:4px solid var(--high); }
+.tag { font-size:11px; padding:1px 6px; border-radius:4px; border:1px solid var(--line); color:var(--muted); }
+.tag.ok, .tag.ready { color:var(--ok); border-color:var(--ok); } .tag.warn, .tag.fallback, .tag.pending { color:var(--warn); border-color:var(--warn); }
+.tag.danger, .tag.likely_malicious, .tag.risk-high { color:var(--bad); border-color:var(--bad); } .tag.risk-medium { color:var(--warn); border-color:var(--warn); }
+.tag.replay { background:var(--warn); color:#111; }
+.chips { margin:6px 0; display:flex; gap:6px; flex-wrap:wrap; } .chip { font-size:11px; background:#1f2833; border:1px solid var(--line); padding:2px 7px; border-radius:10px; }
+.banner { padding:8px 12px; border-radius:6px; margin-bottom:10px; font-size:13px; }
+.banner.info { background:#14263b; border:1px solid #234a73; } .banner.warn { background:#3b2f14; border:1px solid var(--warn); }
+.banner.danger { background:#3b1416; border:1px solid var(--bad); } .banner.replay { background:var(--warn); color:#111; font-weight:700; }
+.timeline { list-style:none; padding:0; margin:0 0 16px; } .timeline li { border-left:3px solid var(--line); padding:6px 10px; margin-bottom:6px; }
+.timeline li.sev-critical { border-color:var(--critical); } .timeline li.sev-high { border-color:var(--high); } .timeline li.sev-medium { border-color:var(--medium); } .timeline li.sev-low { border-color:var(--low); }
+pre { background:#0b0e12; padding:8px; border-radius:4px; overflow:auto; white-space:pre-wrap; word-break:break-all; max-height:220px; }
+pre.decoded { border-left:3px solid var(--high); }
+.evidence { max-height:520px; overflow:auto; }
+.rec { border:1px solid var(--line); border-radius:6px; padding:10px; margin-bottom:8px; background:#141920; }
+.rec.blocked { border-style:dashed; color:var(--muted); font-size:12px; }
+.rec.status-verified { border-color:var(--ok); } .rec.status-failed, .rec.status-verification_failed { border-color:var(--bad); }
+.rec.status-rejected, .rec.status-expired, .rec.status-rolled_back { opacity:.6; }
+.rec .status { font-weight:700; text-transform:uppercase; font-size:11px; } .rec.status-verified .status { color:var(--ok); }
+.result { margin-top:4px; color:#bcd; }
+.btn { border:1px solid var(--line); background:#222a33; color:var(--text); padding:6px 12px; border-radius:5px; cursor:pointer; font-size:13px; }
+.btn.primary { background:var(--accent); color:#05111f; border-color:var(--accent); font-weight:600; } .btn.danger { background:var(--bad); border-color:var(--bad); color:#fff; }
+.btn.ghost { background:transparent; } .btn:disabled { opacity:.45; cursor:not-allowed; }
+label { display:block; margin:8px 0; } input, textarea { width:100%; padding:7px; background:#0b0e12; color:var(--text); border:1px solid var(--line); border-radius:4px; margin-top:4px; }
+dialog { background:var(--panel); color:var(--text); border:1px solid var(--line); border-radius:8px; width:min(520px, 92vw); }
+dialog::backdrop { background:rgba(0,0,0,.6); } menu { display:flex; gap:8px; justify-content:flex-end; padding:0; }
+.error { color:var(--bad); min-height:1em; } .pending { color:var(--warn); }
+details summary { cursor:pointer; } .inline { display:inline; } .audit li { margin-bottom:2px; }
+tr.sev-critical td:first-child { border-left:3px solid var(--critical); } tr.sev-high td:first-child { border-left:3px solid var(--high); }

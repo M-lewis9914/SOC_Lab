@@ -1,0 +1,13 @@
+[Unit]
+Description=Lab bridge forwarding rules (Docker + KVM on one box)
+After=docker.service network-online.target
+Requires=docker.service
+PartOf=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/lab-firewall.sh
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target docker.service

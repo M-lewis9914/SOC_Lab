@@ -1,0 +1,20 @@
+title: New Service Installed
+name: DET-PERS-003
+id: 9c4d5e6f-7a8b-4c3d-9e0f-1a2b3c4d5e73
+status: test
+description: A new service was installed (System 7045).
+author: Macentire12
+date: 2026-11-29
+logsource:
+  product: windows
+  service: system
+detection:
+  selection:
+    EventID: 7045
+  condition: selection
+falsepositives:
+  - Software installation and driver updates
+level: medium
+tags:
+  - attack.persistence
+  - attack.t1543.003

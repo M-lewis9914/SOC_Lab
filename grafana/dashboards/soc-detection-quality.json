@@ -1,0 +1,277 @@
+{
+  "uid": "soc-detection-quality",
+  "title": "Detection Quality (evaluation runs)",
+  "tags": [
+    "soc",
+    "lab"
+  ],
+  "timezone": "utc",
+  "schemaVersion": 39,
+  "version": 1,
+  "editable": true,
+  "refresh": "1m",
+  "time": {
+    "from": "now-30d",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "Last eval run",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "soc-pg"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "soc-pg"
+          },
+          "rawSql": "SELECT max(created_at) FROM eval_results",
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "dateTimeAsIso"
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "auto"
+      }
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Scenarios passed (last run)",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "soc-pg"
+      },
+      "gridPos": {
+        "x": 6,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "soc-pg"
+          },
+          "rawSql": "SELECT 100.0 * avg(CASE WHEN passed THEN 1 ELSE 0 END) FROM eval_results\nWHERE scenario IS NOT NULL AND run_id = (SELECT max(run_id) FROM eval_results)",
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent"
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "auto"
+      }
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "False positives (last run)",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "soc-pg"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "soc-pg"
+          },
+          "rawSql": "SELECT coalesce(sum(fp), 0) FROM eval_results WHERE rule_id IS NOT NULL AND run_id = (SELECT max(run_id) FROM eval_results)",
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "auto"
+      }
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "Mode / git",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "soc-pg"
+      },
+      "gridPos": {
+        "x": 18,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "soc-pg"
+          },
+          "rawSql": "SELECT mode || ' @ ' || git_sha FROM eval_results WHERE run_id = (SELECT max(run_id) FROM eval_results) LIMIT 1",
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "auto"
+      }
+    },
+    {
+      "id": 5,
+      "type": "table",
+      "title": "Per rule (last run)",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "soc-pg"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 4,
+        "w": 12,
+        "h": 14
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "soc-pg"
+          },
+          "rawSql": "SELECT rule_id, tp, fp, fn,\n       round(tp::numeric / nullif(tp + fp, 0), 3) AS precision, round(tp::numeric / nullif(tp + fn, 0), 3) AS recall\nFROM eval_results WHERE rule_id IS NOT NULL AND run_id = (SELECT max(run_id) FROM eval_results) ORDER BY rule_id",
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm"
+      }
+    },
+    {
+      "id": 6,
+      "type": "table",
+      "title": "Per scenario (last run)",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "soc-pg"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 4,
+        "w": 12,
+        "h": 14
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "soc-pg"
+          },
+          "rawSql": "SELECT scenario, kind, passed, doc->>'name' AS name, doc->>'top_action' AS \"top action\",\n       doc->>'missed_rules' AS missed, doc->>'false_positive_rules' AS fp\nFROM eval_results WHERE scenario IS NOT NULL AND run_id = (SELECT max(run_id) FROM eval_results) ORDER BY scenario",
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm"
+      }
+    }
+  ],
+  "annotations": {
+    "list": []
+  },
+  "templating": {
+    "list": []
+  }
+}

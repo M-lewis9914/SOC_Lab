@@ -1,0 +1,6 @@
+id: B6
+name: Management agent using -EncodedCommand for a harmless query
+kind: benign
+live_script: benign.sh
+expect:
+  max_severity: medium

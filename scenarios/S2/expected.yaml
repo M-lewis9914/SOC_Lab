@@ -1,0 +1,12 @@
+id: S2
+name: SMB brute force without success
+kind: attack
+live_script: attack.sh
+expect:
+  rules:
+  - DET-AUTH-001
+  single_incident: true
+  min_severity: medium
+  techniques:
+  - T1110.001
+  top_action: block_ip_perimeter

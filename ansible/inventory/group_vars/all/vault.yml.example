@@ -1,0 +1,6 @@
+vault_ingest_token: "change-me-same-as-INGEST_TOKEN-in-.env"
+vault_windows_password: "change-me"
+vault_lab_weak_password: "Winter2026!"
+vault_opnsense_api_key: "change-me"
+vault_opnsense_api_secret: "change-me"
+vault_linux_become_password: "change-me"

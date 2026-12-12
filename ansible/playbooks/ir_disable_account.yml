@@ -1,0 +1,23 @@
+- name: IR - disable local account
+  hosts: "{{ target_host }}"
+  gather_facts: false
+  tasks:
+    - name: Refuse protected accounts (defense in depth; the control plane checks too)
+      ansible.builtin.assert:
+        that: target_user | lower not in protected_accounts
+        fail_msg: "{{ target_user }} is a protected account"
+
+    - name: Disable the account
+      ansible.windows.win_user:
+        name: "{{ target_user }}"
+        account_disabled: true
+
+    - name: Read the state back
+      ansible.windows.win_user:
+        name: "{{ target_user }}"
+        state: query
+      register: account
+
+    - name: Verify it is disabled
+      ansible.builtin.assert:
+        that: account.account_disabled | bool

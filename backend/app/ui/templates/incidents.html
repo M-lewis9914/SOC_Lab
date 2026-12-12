@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}Incidents{% endblock %}
+{% block content %}
+<section class="card">
+  <div class="row between"><h2>Incident queue</h2><span class="muted small">auto-refresh 4 s</span></div>
+  <table class="queue">
+    <thead><tr><th>Severity</th><th>Incident</th><th>Entities</th><th>Stages</th><th>AI</th><th>Pending approvals</th><th>Status</th><th>Last activity</th></tr></thead>
+    <tbody id="queue-rows" data-poll="/ui/incidents?fragment=rows" data-interval="4000">{% include "_rows.html" %}</tbody>
+  </table>
+</section>
+{% endblock %}

@@ -1,0 +1,5 @@
+ansible_user: labadmin
+ansible_become: true
+ansible_become_password: "{{ vault_linux_become_password }}"
+suricata_interface: enp1s0
+suricata_home_net: "[10.20.0.0/24]"

@@ -1,0 +1,16 @@
+id: S6
+name: Obfuscated PowerShell launched through cmd (caret obfuscation, string concatenation)
+kind: attack
+live_script: attack.sh
+expect:
+  rules:
+  - DET-EXEC-001
+  ml_rules:
+  - ML-EXEC-001
+  single_incident: true
+  min_severity: medium
+  techniques:
+  - T1059.001
+  top_action: collect_triage
+  note: The rules only see the child powershell.exe (medium). ML-EXEC-001 is expected to flag the obfuscated cmd.exe
+    line; it needs a trained model (make train-ml).

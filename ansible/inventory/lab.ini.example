@@ -1,0 +1,11 @@
+[windows]
+win-victim01 ansible_host=10.20.0.10
+
+[linux]
+lnx-web01 ansible_host=10.20.0.20
+
+[wazuh_manager]
+wazuh-mgr ansible_host=10.10.0.10
+
+[control]
+control ansible_host=10.10.0.20 ansible_connection=local

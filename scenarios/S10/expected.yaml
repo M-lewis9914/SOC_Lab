@@ -1,0 +1,13 @@
+id: S10
+name: Security log cleared with wevtutil
+kind: attack
+live_script: attack.sh
+expect:
+  rules:
+  - DET-DEF-002
+  - DET-DEF-001
+  single_incident: true
+  min_severity: high
+  techniques:
+  - T1070.001
+  top_action: null

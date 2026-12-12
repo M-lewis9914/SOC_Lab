@@ -1,0 +1,39 @@
+title: Suspicious LSASS Process Access
+name: DET-CRED-001
+id: be6f7a8b-9c0d-4e5f-9a1b-3c4d5e6f7a95
+status: test
+description: A process opened lsass.exe with access rights typical of credential dumping (Sysmon 10).
+author: Macentire12
+date: 2026-11-29
+logsource:
+  product: windows
+  category: process_access
+detection:
+  selection:
+    TargetImage|endswith: '\lsass.exe'
+    GrantedAccess:
+      - '0x1010'
+      - '0x1410'
+      - '0x1438'
+      - '0x143a'
+      - '0x1fffff'
+  filter_system:
+    SourceImage|startswith: 'C:\Windows\System32\'
+    SourceImage|endswith:
+      - '\wininit.exe'
+      - '\csrss.exe'
+      - '\svchost.exe'
+  filter_defender:
+    SourceImage|startswith:
+      - 'C:\ProgramData\Microsoft\Windows Defender\Platform\'
+      - 'C:\Program Files\Windows Defender\'
+    SourceImage|endswith: '\MsMpEng.exe'
+  filter_vmtools:
+    SourceImage: 'C:\Program Files\VMware\VMware Tools\vmtoolsd.exe'
+  condition: selection and not 1 of filter_*
+falsepositives:
+  - Security products not in the filter list
+level: critical
+tags:
+  - attack.credential_access
+  - attack.t1003.001

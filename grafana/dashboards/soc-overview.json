@@ -1,0 +1,460 @@
+{
+  "uid": "soc-overview",
+  "title": "SOC Overview",
+  "tags": [
+    "soc",
+    "lab"
+  ],
+  "timezone": "utc",
+  "schemaVersion": 39,
+  "version": 1,
+  "editable": true,
+  "refresh": "5s",
+  "time": {
+    "from": "now-3h",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "Open incidents",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "soc-pg"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 4,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "soc-pg"
+          },
+          "rawSql": "SELECT count(*) FROM incidents WHERE status IN ('open','investigating')",
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "auto"
+      }
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Critical (time range)",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "soc-pg"
+      },
+      "gridPos": {
+        "x": 4,
+        "y": 0,
+        "w": 4,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "soc-pg"
+          },
+          "rawSql": "SELECT count(*) FROM incidents WHERE severity='critical' AND $__timeFilter(created_at)",
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "auto"
+      }
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Contained",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "soc-pg"
+      },
+      "gridPos": {
+        "x": 8,
+        "y": 0,
+        "w": 4,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "soc-pg"
+          },
+          "rawSql": "SELECT count(*) FROM incidents WHERE status='contained' AND $__timeFilter(created_at)",
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "auto"
+      }
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "MTTD (first event \u2192 incident)",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "soc-pg"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "soc-pg"
+          },
+          "rawSql": "SELECT avg(extract(epoch FROM (created_at - first_seen))) FROM incidents WHERE NOT replay AND $__timeFilter(created_at)",
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s"
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "auto"
+      },
+      "description": "Wall-clock incident creation minus event time of the first malicious event. Replayed incidents excluded."
+    },
+    {
+      "id": 5,
+      "type": "stat",
+      "title": "MTTR (first event \u2192 verified containment)",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "soc-pg"
+      },
+      "gridPos": {
+        "x": 18,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "soc-pg"
+          },
+          "rawSql": "SELECT avg(extract(epoch FROM (a.verified_at - i.first_seen))) FROM actions a JOIN incidents i ON i.id = a.incident_id\nWHERE a.status='verified' AND a.action_id IN ('block_ip_perimeter','disable_local_account','remove_from_local_admins','host_block_ip') AND NOT i.replay AND $__timeFilter(a.verified_at)",
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s"
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "auto"
+      }
+    },
+    {
+      "id": 6,
+      "type": "timeseries",
+      "title": "Failed logons by source IP (watch it flatten after the approved block)",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "soc-pg"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 4,
+        "w": 16,
+        "h": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "soc-pg"
+          },
+          "rawSql": "SELECT $__timeGroupAlias(ts, '15s'), coalesce(src_ip, 'unknown') AS metric, count(*) AS value\nFROM events WHERE event_id IN ('4625', 'ssh_failed') AND $__timeFilter(ts) GROUP BY 1, 2 ORDER BY 1",
+          "format": "time_series",
+          "rawQuery": true,
+          "editorMode": "code"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 10,
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {}
+    },
+    {
+      "id": 7,
+      "type": "barchart",
+      "title": "Detections by rule (time range)",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "soc-pg"
+      },
+      "gridPos": {
+        "x": 16,
+        "y": 4,
+        "w": 8,
+        "h": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "soc-pg"
+          },
+          "rawSql": "SELECT rule_id, count(*) AS detections FROM detections WHERE $__timeFilter(first_ts) GROUP BY 1 ORDER BY 2 DESC LIMIT 15",
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {
+        "orientation": "horizontal",
+        "xField": "rule_id"
+      }
+    },
+    {
+      "id": 8,
+      "type": "timeseries",
+      "title": "Telemetry volume by channel",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "soc-pg"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 13,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "soc-pg"
+          },
+          "rawSql": "SELECT $__timeGroupAlias(ts, '1m'), coalesce(channel, 'other') AS metric, count(*) AS value\nFROM events WHERE $__timeFilter(ts) GROUP BY 1, 2 ORDER BY 1",
+          "format": "time_series",
+          "rawQuery": true,
+          "editorMode": "code"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 10,
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {}
+    },
+    {
+      "id": 9,
+      "type": "table",
+      "title": "Latest incidents",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "soc-pg"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 13,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "soc-pg"
+          },
+          "rawSql": "SELECT created_at AS \"created\", severity, status, title, stage_count AS stages, analysis_status AS ai,\n       CASE WHEN replay THEN 'REPLAY' ELSE 'live' END AS source\nFROM incidents ORDER BY created_at DESC LIMIT 20",
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm"
+      }
+    },
+    {
+      "id": 10,
+      "type": "barchart",
+      "title": "Top MITRE techniques (from detections)",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "soc-pg"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 21,
+        "w": 24,
+        "h": 7
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "soc-pg"
+          },
+          "rawSql": "SELECT t AS technique, count(*) AS n FROM detections, jsonb_array_elements_text(doc->'mitre_techniques') AS t\nWHERE $__timeFilter(first_ts) GROUP BY 1 ORDER BY 2 DESC LIMIT 12",
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {
+        "orientation": "horizontal",
+        "xField": "technique"
+      }
+    }
+  ],
+  "annotations": {
+    "list": [
+      {
+        "name": "Approvals",
+        "datasource": {
+          "type": "grafana-postgresql-datasource",
+          "uid": "soc-pg"
+        },
+        "enable": true,
+        "iconColor": "orange",
+        "rawQuery": "",
+        "target": {
+          "refId": "Anno",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "soc-pg"
+          },
+          "rawSql": "SELECT decided_at AS time,\n       action_id || ' ' || coalesce(params->>'ip', params->>'user', '') || ' - ' || status || ' by ' || coalesce(decided_by,'?') AS text,\n       'approval' AS tags\nFROM actions WHERE decided_at IS NOT NULL AND status IN ('approved','executing','succeeded','verified','verification_failed','failed','rolled_back','unknown') AND $__timeFilter(decided_at)",
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code"
+        }
+      }
+    ]
+  },
+  "templating": {
+    "list": []
+  }
+}

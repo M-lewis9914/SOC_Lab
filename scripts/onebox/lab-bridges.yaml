@@ -1,0 +1,22 @@
+network:
+  version: 2
+  renderer: networkd
+  bridges:
+    br-mgmt:
+      interfaces: []
+      addresses: [10.10.0.20/24]
+      ignore-carrier: true
+      parameters: { stp: false, forward-delay: 0 }
+      routes:
+        - to: 10.20.0.0/24
+          via: 10.10.0.1
+        - to: 10.30.0.0/24
+          via: 10.10.0.1
+    br-victim:
+      interfaces: []
+      ignore-carrier: true
+      parameters: { stp: false, forward-delay: 0 }
+    br-attack:
+      interfaces: []
+      ignore-carrier: true
+      parameters: { stp: false, forward-delay: 0 }

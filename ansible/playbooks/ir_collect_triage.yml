@@ -1,0 +1,31 @@
+- name: IR - collect triage package
+  hosts: "{{ target_host }}"
+  gather_facts: false
+  vars:
+    triage_dir: 'C:\Windows\Temp\ir_triage'
+  tasks:
+    - name: Collect process list, connections, recent Sysmon events
+      ansible.windows.win_shell: |
+        New-Item -ItemType Directory -Force '{{ triage_dir }}' | Out-Null
+        Get-CimInstance Win32_Process | Select-Object ProcessId,ParentProcessId,Name,CommandLine,CreationDate |
+          Export-Csv '{{ triage_dir }}\processes.csv' -NoTypeInformation
+        Get-NetTCPConnection | Select-Object LocalAddress,LocalPort,RemoteAddress,RemotePort,State,OwningProcess |
+          Export-Csv '{{ triage_dir }}\connections.csv' -NoTypeInformation
+        Get-WinEvent -LogName 'Microsoft-Windows-Sysmon/Operational' -MaxEvents 200 |
+          Select-Object TimeCreated,Id,Message | Export-Csv '{{ triage_dir }}\sysmon_last200.csv' -NoTypeInformation
+        Get-LocalGroupMember -Group 'Administrators' | Select-Object Name,PrincipalSource |
+          Export-Csv '{{ triage_dir }}\local_admins.csv' -NoTypeInformation
+        Compress-Archive -Path '{{ triage_dir }}\*' -DestinationPath '{{ triage_dir }}.zip' -Force
+      changed_when: false
+
+    - name: Fetch the package to the responder
+      ansible.builtin.fetch:
+        src: '{{ triage_dir }}.zip'
+        dest: /tmp/triage/
+        flat: false
+
+    - name: Remove temp files from the host
+      ansible.windows.win_file:
+        path: "{{ item }}"
+        state: absent
+      loop: ['{{ triage_dir }}', '{{ triage_dir }}.zip']

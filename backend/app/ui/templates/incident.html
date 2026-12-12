@@ -1,0 +1,54 @@
+{% extends "base.html" %}{% set inc = d.incident %}{% block title %}{{ inc.title }}{% endblock %}
+{% block content %}
+{% if inc.replay %}<div class="banner replay">REPLAY MODE – this incident was produced from recorded telemetry, not live events.</div>{% endif %}
+<section class="card head sev-{{ inc.severity }}">
+  <div class="row between">
+    <div>
+      <h2><span class="sev {{ inc.severity }}">{{ inc.severity|upper }}</span> {{ inc.title }}</h2>
+      <div class="muted small">{{ inc.id }} · {{ inc.category }} · status <b>{{ inc.status }}</b> · first {{ inc.first_seen[:19]|replace("T"," ") }} · last {{ inc.last_seen[:19]|replace("T"," ") }}</div>
+      <div class="chips">{% for t in d.techniques %}<span class="chip" title="{{ t.tactic }}">{{ t.id }} {{ t.name }}</span>{% endfor %}</div>
+      <div class="small">IPs: <b>{{ inc.entities.ips|join(", ") or "–" }}</b> · users: <b>{{ inc.entities.users|join(", ") or "–" }}</b> · hosts: <b>{{ inc.entities.hosts|join(", ") }}</b></div>
+    </div>
+    <div class="stack-right">
+      <a class="btn ghost" href="/api/v1/incidents/{{ inc.id }}/report" target="_blank" rel="noopener">Report (Markdown)</a>
+      <button class="btn ghost" data-reanalyze="{{ inc.id }}">Re-run AI analysis</button>
+    </div>
+  </div>
+</section>
+
+<div class="grid">
+  <section class="card">
+    <h3>Attack timeline</h3>
+    <ol class="timeline">
+      {% for det in d.detections %}
+      <li class="sev-{{ det.severity }}">
+        <div><span class="sev {{ det.severity }}">{{ det.severity }}</span> <b>{{ det.rule_id }}</b> {{ det.rule_name }} <span class="tag">{{ det.engine }}</span>{% if det.hit_count > 1 %} <span class="tag">×{{ det.hit_count }}</span>{% endif %}{% if 'authorized_change' in det.tags %} <span class="tag ok">authorized change</span>{% endif %}</div>
+        <div class="small">{{ det.first_ts[11:19] }} · {{ det.description }}</div>
+        {% if det.matched_fields.decoded_command %}<pre class="decoded" title="decoded -EncodedCommand payload">{{ det.matched_fields.decoded_command }}</pre>{% endif %}
+        <div class="small">evidence: {% for e in det.evidence_ids[:6] %}<a href="#{{ e }}" class="ev">{{ e }}</a> {% endfor %}{% if det.evidence_ids|length > 6 %}…{% endif %}</div>
+      </li>
+      {% endfor %}
+    </ol>
+    <h3>Evidence <span class="muted small">(raw telemetry is attacker-controlled; shown escaped)</span></h3>
+    <div class="evidence">
+      <table>
+        <thead><tr><th>evidence_id</th><th>time</th><th>host</th><th>channel/id</th><th>user</th><th>src</th><th>details</th></tr></thead>
+        <tbody>
+        {% for e in d.events %}
+        <tr id="{{ e.evidence_id }}">
+          <td class="mono small">{{ e.evidence_id }}</td><td class="small">{{ e.timestamp[11:19] }}</td><td class="small">{{ e.host }}</td>
+          <td class="small">{{ e.channel }} {{ e.event_id }}</td><td class="small">{{ e.user or e.subject_user or "" }}</td><td class="small">{{ e.src_ip or "" }}</td>
+          <td class="small mono wrap">{{ (e.command_line or e.signature or e.fields.get("script_block") or e.fields.get("path") or e.message)[:300] }}</td>
+        </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+      {% if d.events_truncated %}<p class="muted small">Showing the first 200 events.</p>{% endif %}
+    </div>
+  </section>
+
+  <section id="live" data-poll="/ui/incidents/{{ inc.id }}?fragment=live" data-interval="2500">
+    {% include "_live.html" %}
+  </section>
+</div>
+{% endblock %}

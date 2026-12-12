@@ -1,0 +1,45 @@
+- name: Install Suricata and suricata-update
+  ansible.builtin.apt:
+    name: [suricata, jq]
+    update_cache: true
+
+- name: HOME_NET
+  ansible.builtin.lineinfile:
+    path: /etc/suricata/suricata.yaml
+    regexp: '^\s*HOME_NET:'
+    line: '    HOME_NET: "{{ suricata_home_net }}"'
+  notify: Restart suricata
+
+- name: af-packet interface (first occurrence)
+  ansible.builtin.replace:
+    path: /etc/suricata/suricata.yaml
+    regexp: '^(af-packet:\n  - interface: )\S+'
+    replace: '\g<1>{{ suricata_interface }}'
+  notify: Restart suricata
+
+- name: Interface for the Debian/Ubuntu service wrapper
+  ansible.builtin.lineinfile:
+    path: /etc/default/suricata
+    regexp: '^IFACE='
+    line: 'IFACE={{ suricata_interface }}'
+  notify: Restart suricata
+
+- name: Lab local rules
+  ansible.builtin.copy:
+    src: "{{ playbook_dir }}/../../suricata/local.rules"
+    dest: /etc/suricata/rules/local.rules
+    mode: "0644"
+  register: suricata_local_rules
+
+- name: Update rules (ET Open + local)
+  ansible.builtin.command: suricata-update --local /etc/suricata/rules/local.rules
+  when: suricata_local_rules.changed
+  notify: Restart suricata
+
+- name: Let the Wazuh agent read eve.json
+  ansible.builtin.file:
+    path: /var/log/suricata/eve.json
+    mode: "0644"
+    state: touch
+    modification_time: preserve
+    access_time: preserve

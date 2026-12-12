@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="{{ me.csrf if me else '' }}">
+  <title>{% block title %}SOC console{% endblock %} · SOC_Lab</title>
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/ui/incidents">◆ SOC console <span class="lab">LAB</span></a>
+  {% if me %}
+  <nav><a href="/ui/incidents">Incidents</a><a href="/ui/audit">Audit</a><a href="/docs" target="_blank" rel="noopener">API</a></nav>
+  <div class="badges" id="health" aria-live="polite"></div>
+  <div class="me">
+    {% if me.role == 'approver' %}
+    <button class="btn {{ 'danger' if paused else 'ghost' }}" id="kill-switch" data-paused="{{ '1' if paused else '0' }}">
+      {{ 'Executions PAUSED – resume' if paused else 'Pause all executions' }}</button>
+    {% endif %}
+    <span>{{ me.user }} · <b>{{ me.role }}</b></span>
+    <button class="btn ghost" id="logout">Log out</button>
+  </div>
+  {% endif %}
+</header>
+<main>{% block content %}{% endblock %}</main>
+<dialog id="decide">
+  <form method="dialog" id="decide-form">
+    <h3 id="decide-title">Approve action</h3>
+    <p id="decide-desc" class="muted"></p>
+    <label>Reason <textarea id="decide-reason" rows="3" maxlength="500" placeholder="Why is this the right call?"></textarea></label>
+    <label id="decide-confirm-wrap">Type the target to confirm: <b id="decide-target"></b>
+      <input id="decide-confirm" autocomplete="off"></label>
+    <p class="error" id="decide-error"></p>
+    <menu><button value="cancel" class="btn ghost">Cancel</button><button id="decide-submit" value="default" class="btn primary">Approve</button></menu>
+  </form>
+</dialog>
+<script src="/static/app.js"></script>
+</body>
+</html>

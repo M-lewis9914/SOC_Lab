@@ -1,0 +1,13 @@
+lab_domain: lab.local
+wazuh_manager_ip: 10.10.0.10
+wazuh_version: "4.9.2"
+control_plane_url: "http://10.10.0.20:8000"
+ingest_token: "{{ vault_ingest_token }}"
+protected_accounts: [administrator, ansible_svc, krbtgt, system, guest]
+opnsense_url: "https://10.10.0.1"
+opnsense_alias: soc_blocklist
+opnsense_api_key: "{{ vault_opnsense_api_key }}"
+opnsense_api_secret: "{{ vault_opnsense_api_secret }}"
+lab_weak_user: jdoe
+lab_weak_password: "{{ vault_lab_weak_password }}"
+attack_subnet: 10.30.0.0/24

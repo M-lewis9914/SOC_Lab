@@ -1,0 +1,6 @@
+id: B1
+name: User mistypes the password 3 times, then logs in
+kind: benign
+live_script: benign.sh
+expect:
+  max_severity: none

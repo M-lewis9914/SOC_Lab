@@ -1,0 +1,13 @@
+- name: IR - remove account from local Administrators
+  hosts: "{{ target_host }}"
+  gather_facts: false
+  tasks:
+    - name: Refuse protected accounts
+      ansible.builtin.assert:
+        that: target_user | lower not in protected_accounts
+
+    - name: Remove from Administrators
+      ansible.windows.win_group_membership:
+        name: Administrators
+        members: ["{{ target_user }}"]
+        state: absent

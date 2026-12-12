@@ -1,0 +1,15 @@
+id: S5
+name: certutil download + EICAR test file dropped in the FIM folder
+kind: attack
+live_script: attack.sh
+expect:
+  rules:
+  - DET-EXEC-003
+  - DET-FILE-001
+  live_only_rules:
+  - DET-TI-001
+  single_incident: true
+  min_severity: medium
+  techniques:
+  - T1105
+  top_action: collect_triage

@@ -1,0 +1,31 @@
+<group name="local,fwd_fastapi,">
+
+  <rule id="100200" level="3">
+    <if_group>sysmon_event1</if_group>
+    <field name="win.eventdata.image" type="pcre2">(?i)\\(powershell|pwsh|cmd|wscript|cscript|mshta|rundll32|regsvr32|certutil|bitsadmin|schtasks|wevtutil|reg|net1?)\.exe$</field>
+    <description>FWD: process create $(win.eventdata.image)</description>
+    <options>no_full_log</options>
+  </rule>
+
+  <rule id="100201" level="3">
+    <if_group>windows</if_group>
+    <field name="win.system.eventID" type="pcre2">^(4624|4625|4720|4732|4698|1102|7045)$</field>
+    <description>FWD: Windows event $(win.system.eventID)</description>
+    <options>no_full_log</options>
+  </rule>
+
+  <rule id="100202" level="3">
+    <if_group>sysmon</if_group>
+    <field name="win.system.eventID">^13$</field>
+    <field name="win.eventdata.targetObject" type="pcre2">(?i)\\CurrentVersion\\Run(Once)?\\</field>
+    <description>FWD: autostart registry value set</description>
+  </rule>
+
+  <rule id="100203" level="3">
+    <if_group>sysmon</if_group>
+    <field name="win.system.eventID">^10$</field>
+    <field name="win.eventdata.targetImage" type="pcre2">(?i)\\lsass\.exe$</field>
+    <description>FWD: process access to lsass.exe</description>
+  </rule>
+
+</group>

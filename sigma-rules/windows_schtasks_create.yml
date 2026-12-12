@@ -1,0 +1,22 @@
+title: Scheduled Task Created From Command Line
+name: DET-PERS-002
+id: 8b3c4d5e-6f7a-4b2c-8d9e-0f1a2b3c4d62
+status: test
+description: schtasks.exe /create used to register a scheduled task.
+author: Macentire12
+date: 2026-11-29
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection:
+    Image|endswith: '\schtasks.exe'
+    CommandLine|windash|contains: '-create'
+  condition: selection
+falsepositives:
+  - Software installers and admin automation
+level: medium
+tags:
+  - attack.persistence
+  - attack.execution
+  - attack.t1053.005

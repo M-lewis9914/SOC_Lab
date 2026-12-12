@@ -1,0 +1,18 @@
+- name: IR rollback - re-enable local account
+  hosts: "{{ target_host }}"
+  gather_facts: false
+  tasks:
+    - name: Enable the account
+      ansible.windows.win_user:
+        name: "{{ target_user }}"
+        account_disabled: false
+
+    - name: Read the state back
+      ansible.windows.win_user:
+        name: "{{ target_user }}"
+        state: query
+      register: account
+
+    - name: Verify it is enabled
+      ansible.builtin.assert:
+        that: not (account.account_disabled | bool)

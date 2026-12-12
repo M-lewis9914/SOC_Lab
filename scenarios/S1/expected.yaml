@@ -1,0 +1,12 @@
+id: S1
+name: Port scan of the VICTIM subnet
+kind: attack
+live_script: attack.sh
+expect:
+  rules:
+  - DET-NET-001
+  single_incident: true
+  min_severity: low
+  techniques:
+  - T1046
+  top_action: null
