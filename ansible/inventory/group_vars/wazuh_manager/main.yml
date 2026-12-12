@@ -1,0 +1,3 @@
+ansible_user: labadmin
+ansible_become: true
+ansible_become_password: "{{ vault_linux_become_password }}"

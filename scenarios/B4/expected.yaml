@@ -1,0 +1,6 @@
+id: B4
+name: Authorized vulnerability scan from 10.10.0.50
+kind: benign
+live_script: benign.sh
+expect:
+  max_severity: low

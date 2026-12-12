@@ -1,0 +1,15 @@
+id: S7
+name: Scheduled task + Run key persistence
+kind: attack
+live_script: attack.sh
+expect:
+  rules:
+  - DET-PERS-002
+  - DET-PERS-005
+  - DET-PERS-004
+  single_incident: true
+  min_severity: medium
+  techniques:
+  - T1053.005
+  - T1547.001
+  top_action: collect_triage

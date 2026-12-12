@@ -1,0 +1,1412 @@
+[
+ {
+  "_synthetic": true,
+  "timestamp": "2026-11-29T09:10:00.000+0000",
+  "rule": {
+   "level": 3,
+   "description": "Logon failure - unknown user or bad password",
+   "id": "100201",
+   "groups": [
+    "windows",
+    "windows_security",
+    "authentication_failed",
+    "fwd_fastapi"
+   ]
+  },
+  "agent": {
+   "id": "002",
+   "name": "WIN-VICTIM01",
+   "ip": "10.20.0.10"
+  },
+  "manager": {
+   "name": "wazuh-mgr"
+  },
+  "id": "1795943400.000004",
+  "decoder": {
+   "name": "windows_eventchannel"
+  },
+  "location": "EventChannel",
+  "data": {
+   "win": {
+    "system": {
+     "providerName": "Microsoft-Windows-Security-Auditing",
+     "eventID": "4625",
+     "systemTime": "2026-11-29T09:10:00.0000000Z",
+     "computer": "WIN-VICTIM01.lab.local",
+     "channel": "Security"
+    },
+    "eventdata": {
+     "targetUserName": "jdoe",
+     "ipAddress": "10.30.0.5",
+     "logonType": "3",
+     "workstationName": "kali",
+     "status": "0xc000006d",
+     "subStatus": "0xc000006a"
+    }
+   }
+  }
+ },
+ {
+  "_synthetic": true,
+  "timestamp": "2026-11-29T09:10:01.000+0000",
+  "rule": {
+   "level": 3,
+   "description": "Logon failure - unknown user or bad password",
+   "id": "100201",
+   "groups": [
+    "windows",
+    "windows_security",
+    "authentication_failed",
+    "fwd_fastapi"
+   ]
+  },
+  "agent": {
+   "id": "002",
+   "name": "WIN-VICTIM01",
+   "ip": "10.20.0.10"
+  },
+  "manager": {
+   "name": "wazuh-mgr"
+  },
+  "id": "1795943401.000005",
+  "decoder": {
+   "name": "windows_eventchannel"
+  },
+  "location": "EventChannel",
+  "data": {
+   "win": {
+    "system": {
+     "providerName": "Microsoft-Windows-Security-Auditing",
+     "eventID": "4625",
+     "systemTime": "2026-11-29T09:10:01.0000000Z",
+     "computer": "WIN-VICTIM01.lab.local",
+     "channel": "Security"
+    },
+    "eventdata": {
+     "targetUserName": "administrator",
+     "ipAddress": "10.30.0.5",
+     "logonType": "3",
+     "workstationName": "kali",
+     "status": "0xc000006d",
+     "subStatus": "0xc000006a"
+    }
+   }
+  }
+ },
+ {
+  "_synthetic": true,
+  "timestamp": "2026-11-29T09:10:02.000+0000",
+  "rule": {
+   "level": 3,
+   "description": "Logon failure - unknown user or bad password",
+   "id": "100201",
+   "groups": [
+    "windows",
+    "windows_security",
+    "authentication_failed",
+    "fwd_fastapi"
+   ]
+  },
+  "agent": {
+   "id": "002",
+   "name": "WIN-VICTIM01",
+   "ip": "10.20.0.10"
+  },
+  "manager": {
+   "name": "wazuh-mgr"
+  },
+  "id": "1795943402.000006",
+  "decoder": {
+   "name": "windows_eventchannel"
+  },
+  "location": "EventChannel",
+  "data": {
+   "win": {
+    "system": {
+     "providerName": "Microsoft-Windows-Security-Auditing",
+     "eventID": "4625",
+     "systemTime": "2026-11-29T09:10:02.0000000Z",
+     "computer": "WIN-VICTIM01.lab.local",
+     "channel": "Security"
+    },
+    "eventdata": {
+     "targetUserName": "jdoe",
+     "ipAddress": "10.30.0.5",
+     "logonType": "3",
+     "workstationName": "kali",
+     "status": "0xc000006d",
+     "subStatus": "0xc000006a"
+    }
+   }
+  }
+ },
+ {
+  "_synthetic": true,
+  "timestamp": "2026-11-29T09:10:03.000+0000",
+  "rule": {
+   "level": 3,
+   "description": "Logon failure - unknown user or bad password",
+   "id": "100201",
+   "groups": [
+    "windows",
+    "windows_security",
+    "authentication_failed",
+    "fwd_fastapi"
+   ]
+  },
+  "agent": {
+   "id": "002",
+   "name": "WIN-VICTIM01",
+   "ip": "10.20.0.10"
+  },
+  "manager": {
+   "name": "wazuh-mgr"
+  },
+  "id": "1795943403.000007",
+  "decoder": {
+   "name": "windows_eventchannel"
+  },
+  "location": "EventChannel",
+  "data": {
+   "win": {
+    "system": {
+     "providerName": "Microsoft-Windows-Security-Auditing",
+     "eventID": "4625",
+     "systemTime": "2026-11-29T09:10:03.0000000Z",
+     "computer": "WIN-VICTIM01.lab.local",
+     "channel": "Security"
+    },
+    "eventdata": {
+     "targetUserName": "administrator",
+     "ipAddress": "10.30.0.5",
+     "logonType": "3",
+     "workstationName": "kali",
+     "status": "0xc000006d",
+     "subStatus": "0xc000006a"
+    }
+   }
+  }
+ },
+ {
+  "_synthetic": true,
+  "timestamp": "2026-11-29T09:10:04.000+0000",
+  "rule": {
+   "level": 3,
+   "description": "Logon failure - unknown user or bad password",
+   "id": "100201",
+   "groups": [
+    "windows",
+    "windows_security",
+    "authentication_failed",
+    "fwd_fastapi"
+   ]
+  },
+  "agent": {
+   "id": "002",
+   "name": "WIN-VICTIM01",
+   "ip": "10.20.0.10"
+  },
+  "manager": {
+   "name": "wazuh-mgr"
+  },
+  "id": "1795943404.000008",
+  "decoder": {
+   "name": "windows_eventchannel"
+  },
+  "location": "EventChannel",
+  "data": {
+   "win": {
+    "system": {
+     "providerName": "Microsoft-Windows-Security-Auditing",
+     "eventID": "4625",
+     "systemTime": "2026-11-29T09:10:04.0000000Z",
+     "computer": "WIN-VICTIM01.lab.local",
+     "channel": "Security"
+    },
+    "eventdata": {
+     "targetUserName": "jdoe",
+     "ipAddress": "10.30.0.5",
+     "logonType": "3",
+     "workstationName": "kali",
+     "status": "0xc000006d",
+     "subStatus": "0xc000006a"
+    }
+   }
+  }
+ },
+ {
+  "_synthetic": true,
+  "timestamp": "2026-11-29T09:10:05.000+0000",
+  "rule": {
+   "level": 3,
+   "description": "Logon failure - unknown user or bad password",
+   "id": "100201",
+   "groups": [
+    "windows",
+    "windows_security",
+    "authentication_failed",
+    "fwd_fastapi"
+   ]
+  },
+  "agent": {
+   "id": "002",
+   "name": "WIN-VICTIM01",
+   "ip": "10.20.0.10"
+  },
+  "manager": {
+   "name": "wazuh-mgr"
+  },
+  "id": "1795943405.000009",
+  "decoder": {
+   "name": "windows_eventchannel"
+  },
+  "location": "EventChannel",
+  "data": {
+   "win": {
+    "system": {
+     "providerName": "Microsoft-Windows-Security-Auditing",
+     "eventID": "4625",
+     "systemTime": "2026-11-29T09:10:05.0000000Z",
+     "computer": "WIN-VICTIM01.lab.local",
+     "channel": "Security"
+    },
+    "eventdata": {
+     "targetUserName": "administrator",
+     "ipAddress": "10.30.0.5",
+     "logonType": "3",
+     "workstationName": "kali",
+     "status": "0xc000006d",
+     "subStatus": "0xc000006a"
+    }
+   }
+  }
+ },
+ {
+  "_synthetic": true,
+  "timestamp": "2026-11-29T09:10:06.000+0000",
+  "rule": {
+   "level": 3,
+   "description": "Logon failure - unknown user or bad password",
+   "id": "100201",
+   "groups": [
+    "windows",
+    "windows_security",
+    "authentication_failed",
+    "fwd_fastapi"
+   ]
+  },
+  "agent": {
+   "id": "002",
+   "name": "WIN-VICTIM01",
+   "ip": "10.20.0.10"
+  },
+  "manager": {
+   "name": "wazuh-mgr"
+  },
+  "id": "1795943406.000010",
+  "decoder": {
+   "name": "windows_eventchannel"
+  },
+  "location": "EventChannel",
+  "data": {
+   "win": {
+    "system": {
+     "providerName": "Microsoft-Windows-Security-Auditing",
+     "eventID": "4625",
+     "systemTime": "2026-11-29T09:10:06.0000000Z",
+     "computer": "WIN-VICTIM01.lab.local",
+     "channel": "Security"
+    },
+    "eventdata": {
+     "targetUserName": "jdoe",
+     "ipAddress": "10.30.0.5",
+     "logonType": "3",
+     "workstationName": "kali",
+     "status": "0xc000006d",
+     "subStatus": "0xc000006a"
+    }
+   }
+  }
+ },
+ {
+  "_synthetic": true,
+  "timestamp": "2026-11-29T09:10:07.000+0000",
+  "rule": {
+   "level": 3,
+   "description": "Logon failure - unknown user or bad password",
+   "id": "100201",
+   "groups": [
+    "windows",
+    "windows_security",
+    "authentication_failed",
+    "fwd_fastapi"
+   ]
+  },
+  "agent": {
+   "id": "002",
+   "name": "WIN-VICTIM01",
+   "ip": "10.20.0.10"
+  },
+  "manager": {
+   "name": "wazuh-mgr"
+  },
+  "id": "1795943407.000011",
+  "decoder": {
+   "name": "windows_eventchannel"
+  },
+  "location": "EventChannel",
+  "data": {
+   "win": {
+    "system": {
+     "providerName": "Microsoft-Windows-Security-Auditing",
+     "eventID": "4625",
+     "systemTime": "2026-11-29T09:10:07.0000000Z",
+     "computer": "WIN-VICTIM01.lab.local",
+     "channel": "Security"
+    },
+    "eventdata": {
+     "targetUserName": "administrator",
+     "ipAddress": "10.30.0.5",
+     "logonType": "3",
+     "workstationName": "kali",
+     "status": "0xc000006d",
+     "subStatus": "0xc000006a"
+    }
+   }
+  }
+ },
+ {
+  "_synthetic": true,
+  "timestamp": "2026-11-29T09:10:08.000+0000",
+  "rule": {
+   "level": 3,
+   "description": "Logon failure - unknown user or bad password",
+   "id": "100201",
+   "groups": [
+    "windows",
+    "windows_security",
+    "authentication_failed",
+    "fwd_fastapi"
+   ]
+  },
+  "agent": {
+   "id": "002",
+   "name": "WIN-VICTIM01",
+   "ip": "10.20.0.10"
+  },
+  "manager": {
+   "name": "wazuh-mgr"
+  },
+  "id": "1795943408.000012",
+  "decoder": {
+   "name": "windows_eventchannel"
+  },
+  "location": "EventChannel",
+  "data": {
+   "win": {
+    "system": {
+     "providerName": "Microsoft-Windows-Security-Auditing",
+     "eventID": "4625",
+     "systemTime": "2026-11-29T09:10:08.0000000Z",
+     "computer": "WIN-VICTIM01.lab.local",
+     "channel": "Security"
+    },
+    "eventdata": {
+     "targetUserName": "jdoe",
+     "ipAddress": "10.30.0.5",
+     "logonType": "3",
+     "workstationName": "kali",
+     "status": "0xc000006d",
+     "subStatus": "0xc000006a"
+    }
+   }
+  }
+ },
+ {
+  "_synthetic": true,
+  "timestamp": "2026-11-29T09:10:09.000+0000",
+  "rule": {
+   "level": 3,
+   "description": "Logon failure - unknown user or bad password",
+   "id": "100201",
+   "groups": [
+    "windows",
+    "windows_security",
+    "authentication_failed",
+    "fwd_fastapi"
+   ]
+  },
+  "agent": {
+   "id": "002",
+   "name": "WIN-VICTIM01",
+   "ip": "10.20.0.10"
+  },
+  "manager": {
+   "name": "wazuh-mgr"
+  },
+  "id": "1795943409.000013",
+  "decoder": {
+   "name": "windows_eventchannel"
+  },
+  "location": "EventChannel",
+  "data": {
+   "win": {
+    "system": {
+     "providerName": "Microsoft-Windows-Security-Auditing",
+     "eventID": "4625",
+     "systemTime": "2026-11-29T09:10:09.0000000Z",
+     "computer": "WIN-VICTIM01.lab.local",
+     "channel": "Security"
+    },
+    "eventdata": {
+     "targetUserName": "administrator",
+     "ipAddress": "10.30.0.5",
+     "logonType": "3",
+     "workstationName": "kali",
+     "status": "0xc000006d",
+     "subStatus": "0xc000006a"
+    }
+   }
+  }
+ },
+ {
+  "_synthetic": true,
+  "timestamp": "2026-11-29T09:10:10.000+0000",
+  "rule": {
+   "level": 3,
+   "description": "Logon failure - unknown user or bad password",
+   "id": "100201",
+   "groups": [
+    "windows",
+    "windows_security",
+    "authentication_failed",
+    "fwd_fastapi"
+   ]
+  },
+  "agent": {
+   "id": "002",
+   "name": "WIN-VICTIM01",
+   "ip": "10.20.0.10"
+  },
+  "manager": {
+   "name": "wazuh-mgr"
+  },
+  "id": "1795943410.000014",
+  "decoder": {
+   "name": "windows_eventchannel"
+  },
+  "location": "EventChannel",
+  "data": {
+   "win": {
+    "system": {
+     "providerName": "Microsoft-Windows-Security-Auditing",
+     "eventID": "4625",
+     "systemTime": "2026-11-29T09:10:10.0000000Z",
+     "computer": "WIN-VICTIM01.lab.local",
+     "channel": "Security"
+    },
+    "eventdata": {
+     "targetUserName": "jdoe",
+     "ipAddress": "10.30.0.5",
+     "logonType": "3",
+     "workstationName": "kali",
+     "status": "0xc000006d",
+     "subStatus": "0xc000006a"
+    }
+   }
+  }
+ },
+ {
+  "_synthetic": true,
+  "timestamp": "2026-11-29T09:10:11.000+0000",
+  "rule": {
+   "level": 3,
+   "description": "Logon failure - unknown user or bad password",
+   "id": "100201",
+   "groups": [
+    "windows",
+    "windows_security",
+    "authentication_failed",
+    "fwd_fastapi"
+   ]
+  },
+  "agent": {
+   "id": "002",
+   "name": "WIN-VICTIM01",
+   "ip": "10.20.0.10"
+  },
+  "manager": {
+   "name": "wazuh-mgr"
+  },
+  "id": "1795943411.000015",
+  "decoder": {
+   "name": "windows_eventchannel"
+  },
+  "location": "EventChannel",
+  "data": {
+   "win": {
+    "system": {
+     "providerName": "Microsoft-Windows-Security-Auditing",
+     "eventID": "4625",
+     "systemTime": "2026-11-29T09:10:11.0000000Z",
+     "computer": "WIN-VICTIM01.lab.local",
+     "channel": "Security"
+    },
+    "eventdata": {
+     "targetUserName": "administrator",
+     "ipAddress": "10.30.0.5",
+     "logonType": "3",
+     "workstationName": "kali",
+     "status": "0xc000006d",
+     "subStatus": "0xc000006a"
+    }
+   }
+  }
+ },
+ {
+  "_synthetic": true,
+  "timestamp": "2026-11-29T09:10:12.000+0000",
+  "rule": {
+   "level": 3,
+   "description": "Logon failure - unknown user or bad password",
+   "id": "100201",
+   "groups": [
+    "windows",
+    "windows_security",
+    "authentication_failed",
+    "fwd_fastapi"
+   ]
+  },
+  "agent": {
+   "id": "002",
+   "name": "WIN-VICTIM01",
+   "ip": "10.20.0.10"
+  },
+  "manager": {
+   "name": "wazuh-mgr"
+  },
+  "id": "1795943412.000016",
+  "decoder": {
+   "name": "windows_eventchannel"
+  },
+  "location": "EventChannel",
+  "data": {
+   "win": {
+    "system": {
+     "providerName": "Microsoft-Windows-Security-Auditing",
+     "eventID": "4625",
+     "systemTime": "2026-11-29T09:10:12.0000000Z",
+     "computer": "WIN-VICTIM01.lab.local",
+     "channel": "Security"
+    },
+    "eventdata": {
+     "targetUserName": "jdoe",
+     "ipAddress": "10.30.0.5",
+     "logonType": "3",
+     "workstationName": "kali",
+     "status": "0xc000006d",
+     "subStatus": "0xc000006a"
+    }
+   }
+  }
+ },
+ {
+  "_synthetic": true,
+  "timestamp": "2026-11-29T09:10:13.000+0000",
+  "rule": {
+   "level": 3,
+   "description": "Logon failure - unknown user or bad password",
+   "id": "100201",
+   "groups": [
+    "windows",
+    "windows_security",
+    "authentication_failed",
+    "fwd_fastapi"
+   ]
+  },
+  "agent": {
+   "id": "002",
+   "name": "WIN-VICTIM01",
+   "ip": "10.20.0.10"
+  },
+  "manager": {
+   "name": "wazuh-mgr"
+  },
+  "id": "1795943413.000017",
+  "decoder": {
+   "name": "windows_eventchannel"
+  },
+  "location": "EventChannel",
+  "data": {
+   "win": {
+    "system": {
+     "providerName": "Microsoft-Windows-Security-Auditing",
+     "eventID": "4625",
+     "systemTime": "2026-11-29T09:10:13.0000000Z",
+     "computer": "WIN-VICTIM01.lab.local",
+     "channel": "Security"
+    },
+    "eventdata": {
+     "targetUserName": "administrator",
+     "ipAddress": "10.30.0.5",
+     "logonType": "3",
+     "workstationName": "kali",
+     "status": "0xc000006d",
+     "subStatus": "0xc000006a"
+    }
+   }
+  }
+ },
+ {
+  "_synthetic": true,
+  "timestamp": "2026-11-29T09:10:14.000+0000",
+  "rule": {
+   "level": 3,
+   "description": "Logon failure - unknown user or bad password",
+   "id": "100201",
+   "groups": [
+    "windows",
+    "windows_security",
+    "authentication_failed",
+    "fwd_fastapi"
+   ]
+  },
+  "agent": {
+   "id": "002",
+   "name": "WIN-VICTIM01",
+   "ip": "10.20.0.10"
+  },
+  "manager": {
+   "name": "wazuh-mgr"
+  },
+  "id": "1795943414.000018",
+  "decoder": {
+   "name": "windows_eventchannel"
+  },
+  "location": "EventChannel",
+  "data": {
+   "win": {
+    "system": {
+     "providerName": "Microsoft-Windows-Security-Auditing",
+     "eventID": "4625",
+     "systemTime": "2026-11-29T09:10:14.0000000Z",
+     "computer": "WIN-VICTIM01.lab.local",
+     "channel": "Security"
+    },
+    "eventdata": {
+     "targetUserName": "jdoe",
+     "ipAddress": "10.30.0.5",
+     "logonType": "3",
+     "workstationName": "kali",
+     "status": "0xc000006d",
+     "subStatus": "0xc000006a"
+    }
+   }
+  }
+ },
+ {
+  "_synthetic": true,
+  "timestamp": "2026-11-29T09:10:15.000+0000",
+  "rule": {
+   "level": 3,
+   "description": "Logon failure - unknown user or bad password",
+   "id": "100201",
+   "groups": [
+    "windows",
+    "windows_security",
+    "authentication_failed",
+    "fwd_fastapi"
+   ]
+  },
+  "agent": {
+   "id": "002",
+   "name": "WIN-VICTIM01",
+   "ip": "10.20.0.10"
+  },
+  "manager": {
+   "name": "wazuh-mgr"
+  },
+  "id": "1795943415.000019",
+  "decoder": {
+   "name": "windows_eventchannel"
+  },
+  "location": "EventChannel",
+  "data": {
+   "win": {
+    "system": {
+     "providerName": "Microsoft-Windows-Security-Auditing",
+     "eventID": "4625",
+     "systemTime": "2026-11-29T09:10:15.0000000Z",
+     "computer": "WIN-VICTIM01.lab.local",
+     "channel": "Security"
+    },
+    "eventdata": {
+     "targetUserName": "administrator",
+     "ipAddress": "10.30.0.5",
+     "logonType": "3",
+     "workstationName": "kali",
+     "status": "0xc000006d",
+     "subStatus": "0xc000006a"
+    }
+   }
+  }
+ },
+ {
+  "_synthetic": true,
+  "timestamp": "2026-11-29T09:10:16.000+0000",
+  "rule": {
+   "level": 3,
+   "description": "Logon failure - unknown user or bad password",
+   "id": "100201",
+   "groups": [
+    "windows",
+    "windows_security",
+    "authentication_failed",
+    "fwd_fastapi"
+   ]
+  },
+  "agent": {
+   "id": "002",
+   "name": "WIN-VICTIM01",
+   "ip": "10.20.0.10"
+  },
+  "manager": {
+   "name": "wazuh-mgr"
+  },
+  "id": "1795943416.000020",
+  "decoder": {
+   "name": "windows_eventchannel"
+  },
+  "location": "EventChannel",
+  "data": {
+   "win": {
+    "system": {
+     "providerName": "Microsoft-Windows-Security-Auditing",
+     "eventID": "4625",
+     "systemTime": "2026-11-29T09:10:16.0000000Z",
+     "computer": "WIN-VICTIM01.lab.local",
+     "channel": "Security"
+    },
+    "eventdata": {
+     "targetUserName": "jdoe",
+     "ipAddress": "10.30.0.5",
+     "logonType": "3",
+     "workstationName": "kali",
+     "status": "0xc000006d",
+     "subStatus": "0xc000006a"
+    }
+   }
+  }
+ },
+ {
+  "_synthetic": true,
+  "timestamp": "2026-11-29T09:10:17.000+0000",
+  "rule": {
+   "level": 3,
+   "description": "Logon failure - unknown user or bad password",
+   "id": "100201",
+   "groups": [
+    "windows",
+    "windows_security",
+    "authentication_failed",
+    "fwd_fastapi"
+   ]
+  },
+  "agent": {
+   "id": "002",
+   "name": "WIN-VICTIM01",
+   "ip": "10.20.0.10"
+  },
+  "manager": {
+   "name": "wazuh-mgr"
+  },
+  "id": "1795943417.000021",
+  "decoder": {
+   "name": "windows_eventchannel"
+  },
+  "location": "EventChannel",
+  "data": {
+   "win": {
+    "system": {
+     "providerName": "Microsoft-Windows-Security-Auditing",
+     "eventID": "4625",
+     "systemTime": "2026-11-29T09:10:17.0000000Z",
+     "computer": "WIN-VICTIM01.lab.local",
+     "channel": "Security"
+    },
+    "eventdata": {
+     "targetUserName": "administrator",
+     "ipAddress": "10.30.0.5",
+     "logonType": "3",
+     "workstationName": "kali",
+     "status": "0xc000006d",
+     "subStatus": "0xc000006a"
+    }
+   }
+  }
+ },
+ {
+  "_synthetic": true,
+  "timestamp": "2026-11-29T09:10:18.000+0000",
+  "rule": {
+   "level": 3,
+   "description": "Logon failure - unknown user or bad password",
+   "id": "100201",
+   "groups": [
+    "windows",
+    "windows_security",
+    "authentication_failed",
+    "fwd_fastapi"
+   ]
+  },
+  "agent": {
+   "id": "002",
+   "name": "WIN-VICTIM01",
+   "ip": "10.20.0.10"
+  },
+  "manager": {
+   "name": "wazuh-mgr"
+  },
+  "id": "1795943418.000022",
+  "decoder": {
+   "name": "windows_eventchannel"
+  },
+  "location": "EventChannel",
+  "data": {
+   "win": {
+    "system": {
+     "providerName": "Microsoft-Windows-Security-Auditing",
+     "eventID": "4625",
+     "systemTime": "2026-11-29T09:10:18.0000000Z",
+     "computer": "WIN-VICTIM01.lab.local",
+     "channel": "Security"
+    },
+    "eventdata": {
+     "targetUserName": "jdoe",
+     "ipAddress": "10.30.0.5",
+     "logonType": "3",
+     "workstationName": "kali",
+     "status": "0xc000006d",
+     "subStatus": "0xc000006a"
+    }
+   }
+  }
+ },
+ {
+  "_synthetic": true,
+  "timestamp": "2026-11-29T09:10:19.000+0000",
+  "rule": {
+   "level": 3,
+   "description": "Logon failure - unknown user or bad password",
+   "id": "100201",
+   "groups": [
+    "windows",
+    "windows_security",
+    "authentication_failed",
+    "fwd_fastapi"
+   ]
+  },
+  "agent": {
+   "id": "002",
+   "name": "WIN-VICTIM01",
+   "ip": "10.20.0.10"
+  },
+  "manager": {
+   "name": "wazuh-mgr"
+  },
+  "id": "1795943419.000023",
+  "decoder": {
+   "name": "windows_eventchannel"
+  },
+  "location": "EventChannel",
+  "data": {
+   "win": {
+    "system": {
+     "providerName": "Microsoft-Windows-Security-Auditing",
+     "eventID": "4625",
+     "systemTime": "2026-11-29T09:10:19.0000000Z",
+     "computer": "WIN-VICTIM01.lab.local",
+     "channel": "Security"
+    },
+    "eventdata": {
+     "targetUserName": "administrator",
+     "ipAddress": "10.30.0.5",
+     "logonType": "3",
+     "workstationName": "kali",
+     "status": "0xc000006d",
+     "subStatus": "0xc000006a"
+    }
+   }
+  }
+ },
+ {
+  "_synthetic": true,
+  "timestamp": "2026-11-29T09:10:20.000+0000",
+  "rule": {
+   "level": 3,
+   "description": "Logon failure - unknown user or bad password",
+   "id": "100201",
+   "groups": [
+    "windows",
+    "windows_security",
+    "authentication_failed",
+    "fwd_fastapi"
+   ]
+  },
+  "agent": {
+   "id": "002",
+   "name": "WIN-VICTIM01",
+   "ip": "10.20.0.10"
+  },
+  "manager": {
+   "name": "wazuh-mgr"
+  },
+  "id": "1795943420.000024",
+  "decoder": {
+   "name": "windows_eventchannel"
+  },
+  "location": "EventChannel",
+  "data": {
+   "win": {
+    "system": {
+     "providerName": "Microsoft-Windows-Security-Auditing",
+     "eventID": "4625",
+     "systemTime": "2026-11-29T09:10:20.0000000Z",
+     "computer": "WIN-VICTIM01.lab.local",
+     "channel": "Security"
+    },
+    "eventdata": {
+     "targetUserName": "jdoe",
+     "ipAddress": "10.30.0.5",
+     "logonType": "3",
+     "workstationName": "kali",
+     "status": "0xc000006d",
+     "subStatus": "0xc000006a"
+    }
+   }
+  }
+ },
+ {
+  "_synthetic": true,
+  "timestamp": "2026-11-29T09:10:21.000+0000",
+  "rule": {
+   "level": 3,
+   "description": "Logon failure - unknown user or bad password",
+   "id": "100201",
+   "groups": [
+    "windows",
+    "windows_security",
+    "authentication_failed",
+    "fwd_fastapi"
+   ]
+  },
+  "agent": {
+   "id": "002",
+   "name": "WIN-VICTIM01",
+   "ip": "10.20.0.10"
+  },
+  "manager": {
+   "name": "wazuh-mgr"
+  },
+  "id": "1795943421.000025",
+  "decoder": {
+   "name": "windows_eventchannel"
+  },
+  "location": "EventChannel",
+  "data": {
+   "win": {
+    "system": {
+     "providerName": "Microsoft-Windows-Security-Auditing",
+     "eventID": "4625",
+     "systemTime": "2026-11-29T09:10:21.0000000Z",
+     "computer": "WIN-VICTIM01.lab.local",
+     "channel": "Security"
+    },
+    "eventdata": {
+     "targetUserName": "administrator",
+     "ipAddress": "10.30.0.5",
+     "logonType": "3",
+     "workstationName": "kali",
+     "status": "0xc000006d",
+     "subStatus": "0xc000006a"
+    }
+   }
+  }
+ },
+ {
+  "_synthetic": true,
+  "timestamp": "2026-11-29T09:10:22.000+0000",
+  "rule": {
+   "level": 3,
+   "description": "Logon failure - unknown user or bad password",
+   "id": "100201",
+   "groups": [
+    "windows",
+    "windows_security",
+    "authentication_failed",
+    "fwd_fastapi"
+   ]
+  },
+  "agent": {
+   "id": "002",
+   "name": "WIN-VICTIM01",
+   "ip": "10.20.0.10"
+  },
+  "manager": {
+   "name": "wazuh-mgr"
+  },
+  "id": "1795943422.000026",
+  "decoder": {
+   "name": "windows_eventchannel"
+  },
+  "location": "EventChannel",
+  "data": {
+   "win": {
+    "system": {
+     "providerName": "Microsoft-Windows-Security-Auditing",
+     "eventID": "4625",
+     "systemTime": "2026-11-29T09:10:22.0000000Z",
+     "computer": "WIN-VICTIM01.lab.local",
+     "channel": "Security"
+    },
+    "eventdata": {
+     "targetUserName": "jdoe",
+     "ipAddress": "10.30.0.5",
+     "logonType": "3",
+     "workstationName": "kali",
+     "status": "0xc000006d",
+     "subStatus": "0xc000006a"
+    }
+   }
+  }
+ },
+ {
+  "_synthetic": true,
+  "timestamp": "2026-11-29T09:10:23.000+0000",
+  "rule": {
+   "level": 3,
+   "description": "Logon failure - unknown user or bad password",
+   "id": "100201",
+   "groups": [
+    "windows",
+    "windows_security",
+    "authentication_failed",
+    "fwd_fastapi"
+   ]
+  },
+  "agent": {
+   "id": "002",
+   "name": "WIN-VICTIM01",
+   "ip": "10.20.0.10"
+  },
+  "manager": {
+   "name": "wazuh-mgr"
+  },
+  "id": "1795943423.000027",
+  "decoder": {
+   "name": "windows_eventchannel"
+  },
+  "location": "EventChannel",
+  "data": {
+   "win": {
+    "system": {
+     "providerName": "Microsoft-Windows-Security-Auditing",
+     "eventID": "4625",
+     "systemTime": "2026-11-29T09:10:23.0000000Z",
+     "computer": "WIN-VICTIM01.lab.local",
+     "channel": "Security"
+    },
+    "eventdata": {
+     "targetUserName": "administrator",
+     "ipAddress": "10.30.0.5",
+     "logonType": "3",
+     "workstationName": "kali",
+     "status": "0xc000006d",
+     "subStatus": "0xc000006a"
+    }
+   }
+  }
+ },
+ {
+  "_synthetic": true,
+  "timestamp": "2026-11-29T09:10:24.000+0000",
+  "rule": {
+   "level": 3,
+   "description": "Logon failure - unknown user or bad password",
+   "id": "100201",
+   "groups": [
+    "windows",
+    "windows_security",
+    "authentication_failed",
+    "fwd_fastapi"
+   ]
+  },
+  "agent": {
+   "id": "002",
+   "name": "WIN-VICTIM01",
+   "ip": "10.20.0.10"
+  },
+  "manager": {
+   "name": "wazuh-mgr"
+  },
+  "id": "1795943424.000028",
+  "decoder": {
+   "name": "windows_eventchannel"
+  },
+  "location": "EventChannel",
+  "data": {
+   "win": {
+    "system": {
+     "providerName": "Microsoft-Windows-Security-Auditing",
+     "eventID": "4625",
+     "systemTime": "2026-11-29T09:10:24.0000000Z",
+     "computer": "WIN-VICTIM01.lab.local",
+     "channel": "Security"
+    },
+    "eventdata": {
+     "targetUserName": "jdoe",
+     "ipAddress": "10.30.0.5",
+     "logonType": "3",
+     "workstationName": "kali",
+     "status": "0xc000006d",
+     "subStatus": "0xc000006a"
+    }
+   }
+  }
+ },
+ {
+  "_synthetic": true,
+  "timestamp": "2026-11-29T09:10:25.000+0000",
+  "rule": {
+   "level": 3,
+   "description": "Logon failure - unknown user or bad password",
+   "id": "100201",
+   "groups": [
+    "windows",
+    "windows_security",
+    "authentication_failed",
+    "fwd_fastapi"
+   ]
+  },
+  "agent": {
+   "id": "002",
+   "name": "WIN-VICTIM01",
+   "ip": "10.20.0.10"
+  },
+  "manager": {
+   "name": "wazuh-mgr"
+  },
+  "id": "1795943425.000029",
+  "decoder": {
+   "name": "windows_eventchannel"
+  },
+  "location": "EventChannel",
+  "data": {
+   "win": {
+    "system": {
+     "providerName": "Microsoft-Windows-Security-Auditing",
+     "eventID": "4625",
+     "systemTime": "2026-11-29T09:10:25.0000000Z",
+     "computer": "WIN-VICTIM01.lab.local",
+     "channel": "Security"
+    },
+    "eventdata": {
+     "targetUserName": "administrator",
+     "ipAddress": "10.30.0.5",
+     "logonType": "3",
+     "workstationName": "kali",
+     "status": "0xc000006d",
+     "subStatus": "0xc000006a"
+    }
+   }
+  }
+ },
+ {
+  "_synthetic": true,
+  "timestamp": "2026-11-29T09:10:26.000+0000",
+  "rule": {
+   "level": 3,
+   "description": "Logon failure - unknown user or bad password",
+   "id": "100201",
+   "groups": [
+    "windows",
+    "windows_security",
+    "authentication_failed",
+    "fwd_fastapi"
+   ]
+  },
+  "agent": {
+   "id": "002",
+   "name": "WIN-VICTIM01",
+   "ip": "10.20.0.10"
+  },
+  "manager": {
+   "name": "wazuh-mgr"
+  },
+  "id": "1795943426.000030",
+  "decoder": {
+   "name": "windows_eventchannel"
+  },
+  "location": "EventChannel",
+  "data": {
+   "win": {
+    "system": {
+     "providerName": "Microsoft-Windows-Security-Auditing",
+     "eventID": "4625",
+     "systemTime": "2026-11-29T09:10:26.0000000Z",
+     "computer": "WIN-VICTIM01.lab.local",
+     "channel": "Security"
+    },
+    "eventdata": {
+     "targetUserName": "jdoe",
+     "ipAddress": "10.30.0.5",
+     "logonType": "3",
+     "workstationName": "kali",
+     "status": "0xc000006d",
+     "subStatus": "0xc000006a"
+    }
+   }
+  }
+ },
+ {
+  "_synthetic": true,
+  "timestamp": "2026-11-29T09:10:27.000+0000",
+  "rule": {
+   "level": 3,
+   "description": "Logon failure - unknown user or bad password",
+   "id": "100201",
+   "groups": [
+    "windows",
+    "windows_security",
+    "authentication_failed",
+    "fwd_fastapi"
+   ]
+  },
+  "agent": {
+   "id": "002",
+   "name": "WIN-VICTIM01",
+   "ip": "10.20.0.10"
+  },
+  "manager": {
+   "name": "wazuh-mgr"
+  },
+  "id": "1795943427.000031",
+  "decoder": {
+   "name": "windows_eventchannel"
+  },
+  "location": "EventChannel",
+  "data": {
+   "win": {
+    "system": {
+     "providerName": "Microsoft-Windows-Security-Auditing",
+     "eventID": "4625",
+     "systemTime": "2026-11-29T09:10:27.0000000Z",
+     "computer": "WIN-VICTIM01.lab.local",
+     "channel": "Security"
+    },
+    "eventdata": {
+     "targetUserName": "administrator",
+     "ipAddress": "10.30.0.5",
+     "logonType": "3",
+     "workstationName": "kali",
+     "status": "0xc000006d",
+     "subStatus": "0xc000006a"
+    }
+   }
+  }
+ },
+ {
+  "_synthetic": true,
+  "timestamp": "2026-11-29T09:10:28.000+0000",
+  "rule": {
+   "level": 3,
+   "description": "Logon failure - unknown user or bad password",
+   "id": "100201",
+   "groups": [
+    "windows",
+    "windows_security",
+    "authentication_failed",
+    "fwd_fastapi"
+   ]
+  },
+  "agent": {
+   "id": "002",
+   "name": "WIN-VICTIM01",
+   "ip": "10.20.0.10"
+  },
+  "manager": {
+   "name": "wazuh-mgr"
+  },
+  "id": "1795943428.000032",
+  "decoder": {
+   "name": "windows_eventchannel"
+  },
+  "location": "EventChannel",
+  "data": {
+   "win": {
+    "system": {
+     "providerName": "Microsoft-Windows-Security-Auditing",
+     "eventID": "4625",
+     "systemTime": "2026-11-29T09:10:28.0000000Z",
+     "computer": "WIN-VICTIM01.lab.local",
+     "channel": "Security"
+    },
+    "eventdata": {
+     "targetUserName": "jdoe",
+     "ipAddress": "10.30.0.5",
+     "logonType": "3",
+     "workstationName": "kali",
+     "status": "0xc000006d",
+     "subStatus": "0xc000006a"
+    }
+   }
+  }
+ },
+ {
+  "_synthetic": true,
+  "timestamp": "2026-11-29T09:10:29.000+0000",
+  "rule": {
+   "level": 3,
+   "description": "Logon failure - unknown user or bad password",
+   "id": "100201",
+   "groups": [
+    "windows",
+    "windows_security",
+    "authentication_failed",
+    "fwd_fastapi"
+   ]
+  },
+  "agent": {
+   "id": "002",
+   "name": "WIN-VICTIM01",
+   "ip": "10.20.0.10"
+  },
+  "manager": {
+   "name": "wazuh-mgr"
+  },
+  "id": "1795943429.000033",
+  "decoder": {
+   "name": "windows_eventchannel"
+  },
+  "location": "EventChannel",
+  "data": {
+   "win": {
+    "system": {
+     "providerName": "Microsoft-Windows-Security-Auditing",
+     "eventID": "4625",
+     "systemTime": "2026-11-29T09:10:29.0000000Z",
+     "computer": "WIN-VICTIM01.lab.local",
+     "channel": "Security"
+    },
+    "eventdata": {
+     "targetUserName": "administrator",
+     "ipAddress": "10.30.0.5",
+     "logonType": "3",
+     "workstationName": "kali",
+     "status": "0xc000006d",
+     "subStatus": "0xc000006a"
+    }
+   }
+  }
+ }
+]

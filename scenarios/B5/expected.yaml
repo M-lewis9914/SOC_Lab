@@ -1,0 +1,6 @@
+id: B5
+name: 'Normal workstation activity incl. 4672 SYSTEM logons (old code: incident per admin logon)'
+kind: benign
+live_script: benign.sh
+expect:
+  max_severity: none

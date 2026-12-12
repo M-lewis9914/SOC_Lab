@@ -1,0 +1,6 @@
+id: B3
+name: Account provisioned by Ansible (ansible_svc) and added to Administrators
+kind: benign
+live_script: benign.sh
+expect:
+  max_severity: low

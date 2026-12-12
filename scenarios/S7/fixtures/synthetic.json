@@ -1,0 +1,136 @@
+[
+ {
+  "_synthetic": true,
+  "timestamp": "2026-11-29T11:00:00.000+0000",
+  "rule": {
+   "level": 3,
+   "description": "FWD: process create C:\\Windows\\System32\\schtasks.exe",
+   "id": "100200",
+   "groups": [
+    "sysmon",
+    "sysmon_event1",
+    "fwd_fastapi"
+   ]
+  },
+  "agent": {
+   "id": "002",
+   "name": "WIN-VICTIM01",
+   "ip": "10.20.0.10"
+  },
+  "manager": {
+   "name": "wazuh-mgr"
+  },
+  "id": "1795950000.000098",
+  "decoder": {
+   "name": "windows_eventchannel"
+  },
+  "location": "EventChannel",
+  "data": {
+   "win": {
+    "system": {
+     "providerName": "Microsoft-Windows-Sysmon",
+     "eventID": "1",
+     "systemTime": "2026-11-29T11:00:00.0000000Z",
+     "computer": "WIN-VICTIM01.lab.local",
+     "channel": "Microsoft-Windows-Sysmon/Operational"
+    },
+    "eventdata": {
+     "image": "C:\\Windows\\System32\\schtasks.exe",
+     "commandLine": "schtasks.exe /create /tn \"OneDrive Updater\" /tr C:\\Users\\Public\\upd.exe /sc onlogon /rl highest",
+     "parentImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+     "user": "WIN-VICTIM01\\jdoe",
+     "hashes": "SHA1=1111111111111111111111111111111111111111,MD5=22222222222222222222222222222222,SHA256=0000000000000000000000000000000000000000000000000000000000000000,IMPHASH=33333333333333333333333333333333",
+     "processGuid": "{00000000-0000-0000-0000-000000000000}",
+     "integrityLevel": "High"
+    }
+   }
+  }
+ },
+ {
+  "_synthetic": true,
+  "timestamp": "2026-11-29T11:00:01.000+0000",
+  "rule": {
+   "level": 3,
+   "description": "A scheduled task was created",
+   "id": "100201",
+   "groups": [
+    "windows",
+    "windows_security",
+    "fwd_fastapi"
+   ]
+  },
+  "agent": {
+   "id": "002",
+   "name": "WIN-VICTIM01",
+   "ip": "10.20.0.10"
+  },
+  "manager": {
+   "name": "wazuh-mgr"
+  },
+  "id": "1795950001.000099",
+  "decoder": {
+   "name": "windows_eventchannel"
+  },
+  "location": "EventChannel",
+  "data": {
+   "win": {
+    "system": {
+     "providerName": "Microsoft-Windows-Security-Auditing",
+     "eventID": "4698",
+     "systemTime": "2026-11-29T11:00:01.0000000Z",
+     "computer": "WIN-VICTIM01.lab.local",
+     "channel": "Security"
+    },
+    "eventdata": {
+     "taskName": "\\OneDrive Updater",
+     "subjectUserName": "jdoe"
+    }
+   }
+  }
+ },
+ {
+  "_synthetic": true,
+  "timestamp": "2026-11-29T11:00:03.000+0000",
+  "rule": {
+   "level": 3,
+   "description": "FWD: registry value set",
+   "id": "100202",
+   "groups": [
+    "sysmon",
+    "sysmon_event_13",
+    "fwd_fastapi"
+   ]
+  },
+  "agent": {
+   "id": "002",
+   "name": "WIN-VICTIM01",
+   "ip": "10.20.0.10"
+  },
+  "manager": {
+   "name": "wazuh-mgr"
+  },
+  "id": "1795950003.000100",
+  "decoder": {
+   "name": "windows_eventchannel"
+  },
+  "location": "EventChannel",
+  "data": {
+   "win": {
+    "system": {
+     "providerName": "Microsoft-Windows-Sysmon",
+     "eventID": "13",
+     "systemTime": "2026-11-29T11:00:03.0000000Z",
+     "computer": "WIN-VICTIM01.lab.local",
+     "channel": "Microsoft-Windows-Sysmon/Operational"
+    },
+    "eventdata": {
+     "image": "C:\\Windows\\regedit.exe",
+     "user": "WIN-VICTIM01\\jdoe",
+     "targetObject": "HKU\\S-1-5-21-1\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\Updater",
+     "details": "C:\\Users\\Public\\upd.exe",
+     "eventType": "SetValue"
+    }
+   }
+  }
+ }
+]

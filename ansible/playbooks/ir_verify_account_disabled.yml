@@ -1,0 +1,15 @@
+- name: IR - verify local account is disabled
+  hosts: "{{ target_host }}"
+  gather_facts: false
+  tasks:
+    - name: Query the account
+      ansible.windows.win_user:
+        name: "{{ target_user }}"
+        state: query
+      register: account
+
+    - name: Assert disabled
+      ansible.builtin.assert:
+        that:
+          - account.state == 'present'
+          - account.account_disabled | bool

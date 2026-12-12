@@ -1,0 +1,14 @@
+line-length = 130
+target-version = "py311"
+
+[lint]
+select = ["E", "F", "W", "B", "S"]
+ignore = ["S101", "S311", "S603", "S607", "S104"]
+
+[lint.per-file-ignores]
+"grafana/build_dashboards.py" = ["E501", "S608"]
+"scripts/*" = ["S310", "E402"]
+"responder/app.py" = ["S108"]
+"scenarios/build_fixtures.py" = ["E501", "E731"]
+"eval/run_eval.py" = ["E402"]
+"responder/tests/*" = ["E402"]

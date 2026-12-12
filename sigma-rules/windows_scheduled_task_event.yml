@@ -1,0 +1,20 @@
+title: Scheduled Task Registered (4698)
+name: DET-PERS-005
+id: 8b3c4d5e-6f7a-4b2c-8d9e-0f1a2b3c4d63
+status: test
+description: A scheduled task was created (Security 4698). Requires the "Other Object Access Events" audit subcategory.
+author: Macentire12
+date: 2026-11-29
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4698
+  condition: selection
+falsepositives:
+  - Software installers and Windows maintenance tasks
+level: low
+tags:
+  - attack.persistence
+  - attack.t1053.005

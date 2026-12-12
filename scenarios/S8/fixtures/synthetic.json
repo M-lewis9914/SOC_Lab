@@ -1,0 +1,48 @@
+[
+ {
+  "_synthetic": true,
+  "timestamp": "2026-11-29T11:15:00.000+0000",
+  "rule": {
+   "level": 3,
+   "description": "FWD: process access lsass",
+   "id": "100203",
+   "groups": [
+    "sysmon",
+    "sysmon_event_10",
+    "fwd_fastapi"
+   ]
+  },
+  "agent": {
+   "id": "002",
+   "name": "WIN-VICTIM01",
+   "ip": "10.20.0.10"
+  },
+  "manager": {
+   "name": "wazuh-mgr"
+  },
+  "id": "1795950900.000101",
+  "decoder": {
+   "name": "windows_eventchannel"
+  },
+  "location": "EventChannel",
+  "data": {
+   "win": {
+    "system": {
+     "providerName": "Microsoft-Windows-Sysmon",
+     "eventID": "10",
+     "systemTime": "2026-11-29T11:15:00.0000000Z",
+     "computer": "WIN-VICTIM01.lab.local",
+     "channel": "Microsoft-Windows-Sysmon/Operational"
+    },
+    "eventdata": {
+     "sourceImage": "C:\\Windows\\System32\\rundll32.exe",
+     "targetImage": "C:\\Windows\\system32\\lsass.exe",
+     "grantedAccess": "0x1FFFFF",
+     "sourceUser": "WIN-VICTIM01\\jdoe",
+     "user": "WIN-VICTIM01\\jdoe",
+     "callTrace": "C:\\Windows\\SYSTEM32\\ntdll.dll+9d4c4|C:\\Windows\\System32\\comsvcs.dll+..."
+    }
+   }
+  }
+ }
+]

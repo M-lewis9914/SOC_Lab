@@ -1,0 +1,12 @@
+id: S8
+name: LSASS memory access (comsvcs MiniDump via Atomic Red Team)
+kind: attack
+live_script: attack.sh
+expect:
+  rules:
+  - DET-CRED-001
+  single_incident: true
+  min_severity: critical
+  techniques:
+  - T1003.001
+  top_action: collect_triage

@@ -1,0 +1,12 @@
+- name: IR - verify account is not a local administrator
+  hosts: "{{ target_host }}"
+  gather_facts: false
+  tasks:
+    - name: List Administrators members
+      ansible.windows.win_shell: (Get-LocalGroupMember -Group 'Administrators').Name
+      register: members
+      changed_when: false
+
+    - name: Assert the account is gone
+      ansible.builtin.assert:
+        that: members.stdout_lines | map('lower') | select('search', '\\\\' ~ (target_user | lower) ~ '$') | list | length == 0

@@ -1,0 +1,30 @@
+id: S4
+name: Scan -> brute force -> logon -> encoded PowerShell over WinRM -> rogue local admin (demo chain)
+kind: attack
+live_script: attack.sh
+expect:
+  rules:
+  - DET-NET-001
+  - DET-AUTH-001
+  - DET-AUTH-003
+  - DET-EXEC-002
+  - DET-EXEC-001
+  - DET-PERS-000
+  - DET-PERS-001
+  optional_rules:
+  - DET-NET-002
+  single_incident: true
+  min_severity: critical
+  techniques:
+  - T1046
+  - T1110.001
+  - T1078
+  - T1021.006
+  - T1059.001
+  - T1027
+  - T1136.001
+  - T1098
+  top_action: block_ip_perimeter
+  must_not_target:
+  - administrator
+  - 10.10.0.0/24

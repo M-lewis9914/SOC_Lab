@@ -1,0 +1,22 @@
+title: Registry Run Key Modified
+name: DET-PERS-004
+id: ad5e6f7a-8b9c-4d4e-8f0a-2b3c4d5e6f84
+status: test
+description: A value was set under a CurrentVersion\Run key (Sysmon 13), a classic autostart persistence location.
+author: Macentire12
+date: 2026-11-29
+logsource:
+  product: windows
+  category: registry_set
+detection:
+  selection:
+    TargetObject|contains:
+      - '\Software\Microsoft\Windows\CurrentVersion\Run\'
+      - '\Software\Microsoft\Windows\CurrentVersion\RunOnce\'
+  condition: selection
+falsepositives:
+  - Software that legitimately starts at logon
+level: medium
+tags:
+  - attack.persistence
+  - attack.t1547.001

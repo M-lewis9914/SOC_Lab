@@ -1,0 +1,13 @@
+id: S3
+name: Password spray (one password, ten accounts)
+kind: attack
+live_script: attack.sh
+expect:
+  rules:
+  - DET-AUTH-002
+  - DET-AUTH-001
+  single_incident: true
+  min_severity: high
+  techniques:
+  - T1110.003
+  top_action: block_ip_perimeter

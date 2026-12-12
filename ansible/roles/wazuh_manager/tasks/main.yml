@@ -1,0 +1,59 @@
+- name: Local rules
+  ansible.builtin.copy:
+    src: "{{ playbook_dir }}/../../wazuh/local_rules.xml"
+    dest: /var/ossec/etc/rules/local_rules.xml
+    owner: wazuh
+    group: wazuh
+    mode: "0660"
+  notify: Restart wazuh-manager
+
+- name: custom-fastapi integration
+  ansible.builtin.copy:
+    src: "{{ playbook_dir }}/../../wazuh/integrations/custom-fastapi"
+    dest: /var/ossec/integrations/custom-fastapi
+    owner: root
+    group: wazuh
+    mode: "0750"
+
+- name: Agent groups
+  ansible.builtin.command: /var/ossec/bin/agent_groups -a -g {{ item }} -q
+  loop: [windows, linux]
+  register: grp
+  changed_when: "'created' in grp.stdout"
+  failed_when: grp.rc != 0 and 'already exists' not in (grp.stdout + grp.stderr)
+
+- name: Shared agent config per group
+  ansible.builtin.copy:
+    src: "{{ playbook_dir }}/../../wazuh/shared/{{ item }}/agent.conf"
+    dest: "/var/ossec/etc/shared/{{ item }}/agent.conf"
+    owner: wazuh
+    group: wazuh
+    mode: "0660"
+  loop: [windows, linux]
+
+- name: Integration + syslog blocks in ossec.conf (Wazuh accepts several <ossec_config> blocks)
+  ansible.builtin.blockinfile:
+    path: /var/ossec/etc/ossec.conf
+    marker: "<!-- {mark} SOC_Lab -->"
+    block: |
+      <ossec_config>
+        <integration>
+          <name>custom-fastapi</name>
+          <hook_url>{{ control_plane_url }}/api/v1/ingest/wazuh</hook_url>
+          <api_key>{{ ingest_token }}</api_key>
+          <group>fwd_fastapi,suricata,syscheck</group>
+          <alert_format>json</alert_format>
+        </integration>
+      </ossec_config>
+  notify: Restart wazuh-manager
+
+- name: Show that no active response fires automatically (easy to verify in a demo)
+  ansible.builtin.command: grep -c "<active-response>" /var/ossec/etc/ossec.conf
+  register: ar
+  changed_when: false
+  failed_when: false
+
+- name: Fail if an automatic active-response block exists
+  ansible.builtin.assert:
+    that: ar.stdout | int == 0
+    fail_msg: "ossec.conf contains <active-response> blocks: remove them; AR must only run through the API after approval"

@@ -1,0 +1,16 @@
+- name: Benign - provision a service account
+  hosts: windows
+  gather_facts: false
+  tasks:
+    - name: Create svc_backup
+      ansible.windows.win_user:
+        name: svc_backup
+        password: "{{ lookup('ansible.builtin.password', '/dev/null length=24 chars=ascii_letters,digits') }}"
+        password_never_expires: true
+        state: present
+
+    - name: Add to Administrators
+      ansible.windows.win_group_membership:
+        name: Administrators
+        members: [svc_backup]
+        state: present

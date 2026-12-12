@@ -1,0 +1,2 @@
+suricata_interface: enp1s0
+suricata_home_net: "[10.20.0.0/24]"

@@ -1,0 +1,16 @@
+- name: Download the Wazuh agent MSI (version must match the manager)
+  ansible.windows.win_get_url:
+    url: "https://packages.wazuh.com/4.x/windows/wazuh-agent-{{ wazuh_version }}-1.msi"
+    dest: C:\Windows\Temp\wazuh-agent.msi
+
+- name: Install and enroll into group "windows"
+  ansible.windows.win_package:
+    path: C:\Windows\Temp\wazuh-agent.msi
+    arguments: "/q WAZUH_MANAGER={{ wazuh_manager_ip }} WAZUH_AGENT_GROUP=windows WAZUH_AGENT_NAME={{ inventory_hostname | upper }}"
+    state: present
+
+- name: Start the agent
+  ansible.windows.win_service:
+    name: WazuhSvc
+    start_mode: auto
+    state: started

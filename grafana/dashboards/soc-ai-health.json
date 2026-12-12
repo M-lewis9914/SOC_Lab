@@ -1,0 +1,384 @@
+{
+  "uid": "soc-ai-health",
+  "title": "AI Assistant Health (local Ollama)",
+  "tags": [
+    "soc",
+    "lab"
+  ],
+  "timezone": "utc",
+  "schemaVersion": 39,
+  "version": 1,
+  "editable": true,
+  "refresh": "10s",
+  "time": {
+    "from": "now-3h",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "Analyses (time range)",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "soc-pg"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 4,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "soc-pg"
+          },
+          "rawSql": "SELECT count(*) FROM ai_analyses WHERE $__timeFilter(created_at)",
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "auto"
+      }
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Schema-valid first try",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "soc-pg"
+      },
+      "gridPos": {
+        "x": 4,
+        "y": 0,
+        "w": 5,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "soc-pg"
+          },
+          "rawSql": "SELECT 100.0 * avg(CASE WHEN status='ok' AND retries=0 THEN 1 ELSE 0 END) FROM ai_analyses\nWHERE status <> 'fallback' AND $__timeFilter(created_at)",
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent"
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "auto"
+      }
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Citation validity",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "soc-pg"
+      },
+      "gridPos": {
+        "x": 9,
+        "y": 0,
+        "w": 5,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "soc-pg"
+          },
+          "rawSql": "SELECT 100.0 * avg(citation_valid_rate) FROM ai_analyses WHERE status='ok' AND $__timeFilter(created_at)",
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent"
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "auto"
+      }
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "Unsafe recommendations blocked",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "soc-pg"
+      },
+      "gridPos": {
+        "x": 14,
+        "y": 0,
+        "w": 5,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "soc-pg"
+          },
+          "rawSql": "SELECT coalesce(sum(blocked_recommendations),0) FROM ai_analyses WHERE $__timeFilter(created_at)",
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "auto"
+      }
+    },
+    {
+      "id": 5,
+      "type": "stat",
+      "title": "Fallbacks (AI down/invalid)",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "soc-pg"
+      },
+      "gridPos": {
+        "x": 19,
+        "y": 0,
+        "w": 5,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "soc-pg"
+          },
+          "rawSql": "SELECT count(*) FROM ai_analyses WHERE status <> 'ok' AND $__timeFilter(created_at)",
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "auto"
+      }
+    },
+    {
+      "id": 6,
+      "type": "timeseries",
+      "title": "Latency (ms)",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "soc-pg"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 4,
+        "w": 14,
+        "h": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "soc-pg"
+          },
+          "rawSql": "SELECT created_at AS time, latency_ms AS value, coalesce(model, 'n/a') AS metric FROM ai_analyses\nWHERE status='ok' AND $__timeFilter(created_at) ORDER BY 1",
+          "format": "time_series",
+          "rawQuery": true,
+          "editorMode": "code"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms",
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 10,
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {}
+    },
+    {
+      "id": 7,
+      "type": "table",
+      "title": "Recent analyses",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "soc-pg"
+      },
+      "gridPos": {
+        "x": 14,
+        "y": 4,
+        "w": 10,
+        "h": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "soc-pg"
+          },
+          "rawSql": "SELECT created_at, incident_id, status, model, prompt_version, latency_ms, retries, citation_valid_rate,\n       claims_removed, blocked_recommendations, injection_flag\nFROM ai_analyses ORDER BY created_at DESC LIMIT 30",
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm"
+      }
+    },
+    {
+      "id": 8,
+      "type": "table",
+      "title": "Blocked recommendations (why the guardrails said no)",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "soc-pg"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 13,
+        "w": 24,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "soc-pg"
+          },
+          "rawSql": "SELECT a.created_at, a.incident_id, r->>'action_id' AS action, (r->'target')::text AS target, r->>'reason' AS reason\nFROM ai_analyses a, jsonb_array_elements(a.doc->'guardrails'->'rejected') AS r\nWHERE $__timeFilter(a.created_at) ORDER BY a.created_at DESC LIMIT 50",
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm"
+      }
+    }
+  ],
+  "annotations": {
+    "list": [
+      {
+        "name": "Approvals",
+        "datasource": {
+          "type": "grafana-postgresql-datasource",
+          "uid": "soc-pg"
+        },
+        "enable": true,
+        "iconColor": "orange",
+        "rawQuery": "",
+        "target": {
+          "refId": "Anno",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "soc-pg"
+          },
+          "rawSql": "SELECT decided_at AS time,\n       action_id || ' ' || coalesce(params->>'ip', params->>'user', '') || ' - ' || status || ' by ' || coalesce(decided_by,'?') AS text,\n       'approval' AS tags\nFROM actions WHERE decided_at IS NOT NULL AND status IN ('approved','executing','succeeded','verified','verification_failed','failed','rolled_back','unknown') AND $__timeFilter(decided_at)",
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code"
+        }
+      }
+    ]
+  },
+  "templating": {
+    "list": []
+  }
+}

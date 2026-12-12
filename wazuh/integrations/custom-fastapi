@@ -1,0 +1,26 @@
+#!/var/ossec/framework/python/bin/python3
+import json
+import sys
+import urllib.request
+
+LOG = "/var/ossec/logs/integrations.log"
+
+
+def main() -> int:
+    alert_file, api_key, hook_url = sys.argv[1], sys.argv[2], sys.argv[3]
+    with open(alert_file, encoding="utf-8") as f:
+        alert = json.load(f)
+    req = urllib.request.Request(hook_url, data=json.dumps(alert).encode(), method="POST",
+                                 headers={"Content-Type": "application/json", "X-Ingest-Token": api_key})
+    try:
+        with urllib.request.urlopen(req, timeout=5) as r:
+            r.read()
+        return 0
+    except Exception as exc:
+        with open(LOG, "a", encoding="utf-8") as log:
+            log.write(f"custom-fastapi: {type(exc).__name__}: {exc}\n")
+        return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,31 @@
+- name: Wazuh repository key
+  ansible.builtin.get_url:
+    url: https://packages.wazuh.com/key/GPG-KEY-WAZUH
+    dest: /usr/share/keyrings/wazuh.asc
+    mode: "0644"
+
+- name: Wazuh repository
+  ansible.builtin.apt_repository:
+    repo: "deb [signed-by=/usr/share/keyrings/wazuh.asc] https://packages.wazuh.com/4.x/apt/ stable main"
+    filename: wazuh
+    state: present
+
+- name: Install the agent (version must match the manager)
+  ansible.builtin.apt:
+    name: "wazuh-agent={{ wazuh_version }}-1"
+    update_cache: true
+  environment:
+    WAZUH_MANAGER: "{{ wazuh_manager_ip }}"
+    WAZUH_AGENT_GROUP: linux
+    WAZUH_AGENT_NAME: "{{ inventory_hostname }}"
+
+- name: Hold the package version
+  ansible.builtin.dpkg_selections:
+    name: wazuh-agent
+    selection: hold
+
+- name: Start the agent
+  ansible.builtin.systemd:
+    name: wazuh-agent
+    enabled: true
+    state: started

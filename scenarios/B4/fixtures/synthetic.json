@@ -1,0 +1,207 @@
+[
+ {
+  "_synthetic": true,
+  "timestamp": "2026-11-29T13:30:00.000+0000",
+  "rule": {
+   "level": 3,
+   "description": "Suricata: Alert - LAB SCAN TCP SYN sweep",
+   "id": "86601",
+   "groups": [
+    "ids",
+    "suricata"
+   ]
+  },
+  "agent": {
+   "id": "003",
+   "name": "lnx-web01",
+   "ip": "10.20.0.20"
+  },
+  "manager": {
+   "name": "wazuh-mgr"
+  },
+  "id": "1795959000.000114",
+  "decoder": {
+   "name": "json"
+  },
+  "location": "/var/log/suricata/eve.json",
+  "data": {
+   "timestamp": "2026-11-29T13:30:00+00:00",
+   "event_type": "alert",
+   "src_ip": "10.10.0.50",
+   "src_port": 40114,
+   "dest_ip": "10.20.0.20",
+   "dest_port": 22,
+   "proto": "TCP",
+   "alert": {
+    "signature_id": 9000001,
+    "signature": "LAB SCAN TCP SYN sweep",
+    "category": "Attempted Information Leak",
+    "severity": 2
+   }
+  }
+ },
+ {
+  "_synthetic": true,
+  "timestamp": "2026-11-29T13:30:05.000+0000",
+  "rule": {
+   "level": 3,
+   "description": "Suricata: Alert - LAB SCAN TCP SYN sweep",
+   "id": "86601",
+   "groups": [
+    "ids",
+    "suricata"
+   ]
+  },
+  "agent": {
+   "id": "003",
+   "name": "lnx-web01",
+   "ip": "10.20.0.20"
+  },
+  "manager": {
+   "name": "wazuh-mgr"
+  },
+  "id": "1795959005.000115",
+  "decoder": {
+   "name": "json"
+  },
+  "location": "/var/log/suricata/eve.json",
+  "data": {
+   "timestamp": "2026-11-29T13:30:05+00:00",
+   "event_type": "alert",
+   "src_ip": "10.10.0.50",
+   "src_port": 40115,
+   "dest_ip": "10.20.0.20",
+   "dest_port": 23,
+   "proto": "TCP",
+   "alert": {
+    "signature_id": 9000001,
+    "signature": "LAB SCAN TCP SYN sweep",
+    "category": "Attempted Information Leak",
+    "severity": 2
+   }
+  }
+ },
+ {
+  "_synthetic": true,
+  "timestamp": "2026-11-29T13:30:10.000+0000",
+  "rule": {
+   "level": 3,
+   "description": "Suricata: Alert - LAB SCAN TCP SYN sweep",
+   "id": "86601",
+   "groups": [
+    "ids",
+    "suricata"
+   ]
+  },
+  "agent": {
+   "id": "003",
+   "name": "lnx-web01",
+   "ip": "10.20.0.20"
+  },
+  "manager": {
+   "name": "wazuh-mgr"
+  },
+  "id": "1795959010.000116",
+  "decoder": {
+   "name": "json"
+  },
+  "location": "/var/log/suricata/eve.json",
+  "data": {
+   "timestamp": "2026-11-29T13:30:10+00:00",
+   "event_type": "alert",
+   "src_ip": "10.10.0.50",
+   "src_port": 40116,
+   "dest_ip": "10.20.0.20",
+   "dest_port": 24,
+   "proto": "TCP",
+   "alert": {
+    "signature_id": 9000001,
+    "signature": "LAB SCAN TCP SYN sweep",
+    "category": "Attempted Information Leak",
+    "severity": 2
+   }
+  }
+ },
+ {
+  "_synthetic": true,
+  "timestamp": "2026-11-29T13:30:15.000+0000",
+  "rule": {
+   "level": 3,
+   "description": "Suricata: Alert - LAB SCAN TCP SYN sweep",
+   "id": "86601",
+   "groups": [
+    "ids",
+    "suricata"
+   ]
+  },
+  "agent": {
+   "id": "003",
+   "name": "lnx-web01",
+   "ip": "10.20.0.20"
+  },
+  "manager": {
+   "name": "wazuh-mgr"
+  },
+  "id": "1795959015.000117",
+  "decoder": {
+   "name": "json"
+  },
+  "location": "/var/log/suricata/eve.json",
+  "data": {
+   "timestamp": "2026-11-29T13:30:15+00:00",
+   "event_type": "alert",
+   "src_ip": "10.10.0.50",
+   "src_port": 40117,
+   "dest_ip": "10.20.0.20",
+   "dest_port": 25,
+   "proto": "TCP",
+   "alert": {
+    "signature_id": 9000001,
+    "signature": "LAB SCAN TCP SYN sweep",
+    "category": "Attempted Information Leak",
+    "severity": 2
+   }
+  }
+ },
+ {
+  "_synthetic": true,
+  "timestamp": "2026-11-29T13:30:20.000+0000",
+  "rule": {
+   "level": 3,
+   "description": "Suricata: Alert - LAB SCAN TCP SYN sweep",
+   "id": "86601",
+   "groups": [
+    "ids",
+    "suricata"
+   ]
+  },
+  "agent": {
+   "id": "003",
+   "name": "lnx-web01",
+   "ip": "10.20.0.20"
+  },
+  "manager": {
+   "name": "wazuh-mgr"
+  },
+  "id": "1795959020.000118",
+  "decoder": {
+   "name": "json"
+  },
+  "location": "/var/log/suricata/eve.json",
+  "data": {
+   "timestamp": "2026-11-29T13:30:20+00:00",
+   "event_type": "alert",
+   "src_ip": "10.10.0.50",
+   "src_port": 40118,
+   "dest_ip": "10.20.0.20",
+   "dest_port": 26,
+   "proto": "TCP",
+   "alert": {
+    "signature_id": 9000001,
+    "signature": "LAB SCAN TCP SYN sweep",
+    "category": "Attempted Information Leak",
+    "severity": 2
+   }
+  }
+ }
+]

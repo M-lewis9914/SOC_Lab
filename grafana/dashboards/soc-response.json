@@ -1,0 +1,344 @@
+{
+  "uid": "soc-response",
+  "title": "Response & Approval Audit",
+  "tags": [
+    "soc",
+    "lab"
+  ],
+  "timezone": "utc",
+  "schemaVersion": 39,
+  "version": 1,
+  "editable": true,
+  "refresh": "5s",
+  "time": {
+    "from": "now-3h",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "Pending approvals",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "soc-pg"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 4,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "soc-pg"
+          },
+          "rawSql": "SELECT count(*) FROM actions WHERE status='proposed'",
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "auto"
+      }
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Verified containment actions",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "soc-pg"
+      },
+      "gridPos": {
+        "x": 4,
+        "y": 0,
+        "w": 5,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "soc-pg"
+          },
+          "rawSql": "SELECT count(*) FROM actions WHERE status='verified' AND action_id IN ('block_ip_perimeter','disable_local_account','remove_from_local_admins','host_block_ip') AND $__timeFilter(verified_at)",
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "auto"
+      }
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Median decision time",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "soc-pg"
+      },
+      "gridPos": {
+        "x": 9,
+        "y": 0,
+        "w": 5,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "soc-pg"
+          },
+          "rawSql": "SELECT percentile_cont(0.5) WITHIN GROUP (ORDER BY extract(epoch FROM (decided_at - proposed_at)))\nFROM actions WHERE decided_at IS NOT NULL AND decided_by NOT LIKE 'system:%' AND $__timeFilter(decided_at)",
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s"
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "auto"
+      }
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "AI recommendation acceptance",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "soc-pg"
+      },
+      "gridPos": {
+        "x": 14,
+        "y": 0,
+        "w": 5,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "soc-pg"
+          },
+          "rawSql": "SELECT 100.0 * count(*) FILTER (WHERE status IN ('approved','executing','succeeded','verified','verification_failed','failed','rolled_back','unknown')) / nullif(count(*) FILTER (WHERE decided_at IS NOT NULL), 0)\nFROM actions WHERE ai_rank IS NOT NULL AND $__timeFilter(proposed_at)",
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent"
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "auto"
+      },
+      "description": "Share of decided AI recommendations that a human approved. 100% would be a rubber-stamping warning sign."
+    },
+    {
+      "id": 5,
+      "type": "stat",
+      "title": "Rejected / expired",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "soc-pg"
+      },
+      "gridPos": {
+        "x": 19,
+        "y": 0,
+        "w": 5,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "soc-pg"
+          },
+          "rawSql": "SELECT count(*) FROM actions WHERE status IN ('rejected','expired') AND $__timeFilter(proposed_at)",
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "auto"
+      }
+    },
+    {
+      "id": 6,
+      "type": "table",
+      "title": "Actions (who approved what, why, and what happened)",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "soc-pg"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 4,
+        "w": 24,
+        "h": 12
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "soc-pg"
+          },
+          "rawSql": "SELECT a.proposed_at AS proposed, a.action_id AS action, a.params::text AS target, a.source,\n       a.ai_rank AS \"AI rank\", a.doc->>'risk_tier' AS risk, a.status, a.decided_by AS \"decided by\",\n       a.doc->>'decision_reason' AS reason, extract(epoch FROM (a.decided_at - a.proposed_at))::int AS \"decision s\",\n       a.adapter, a.doc->>'result_summary' AS result\nFROM actions a WHERE $__timeFilter(a.proposed_at) ORDER BY a.proposed_at DESC LIMIT 100",
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm"
+      }
+    },
+    {
+      "id": 7,
+      "type": "table",
+      "title": "Audit trail",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "soc-pg"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 16,
+        "w": 24,
+        "h": 10
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "soc-pg"
+          },
+          "rawSql": "SELECT ts, actor, event, incident_id, action_ref, details::text AS details FROM audit_log\nWHERE $__timeFilter(ts) ORDER BY ts DESC LIMIT 200",
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm"
+      }
+    }
+  ],
+  "annotations": {
+    "list": [
+      {
+        "name": "Approvals",
+        "datasource": {
+          "type": "grafana-postgresql-datasource",
+          "uid": "soc-pg"
+        },
+        "enable": true,
+        "iconColor": "orange",
+        "rawQuery": "",
+        "target": {
+          "refId": "Anno",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "soc-pg"
+          },
+          "rawSql": "SELECT decided_at AS time,\n       action_id || ' ' || coalesce(params->>'ip', params->>'user', '') || ' - ' || status || ' by ' || coalesce(decided_by,'?') AS text,\n       'approval' AS tags\nFROM actions WHERE decided_at IS NOT NULL AND status IN ('approved','executing','succeeded','verified','verification_failed','failed','rolled_back','unknown') AND $__timeFilter(decided_at)",
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code"
+        }
+      }
+    ]
+  },
+  "templating": {
+    "list": []
+  }
+}

@@ -1,0 +1,35 @@
+- name: Sysmon folder
+  ansible.windows.win_file:
+    path: "{{ sysmon_dir }}"
+    state: directory
+
+- name: Download Sysmon
+  ansible.windows.win_get_url:
+    url: "{{ sysmon_zip_url }}"
+    dest: "{{ sysmon_dir }}\\Sysmon.zip"
+
+- name: Unzip Sysmon
+  community.windows.win_unzip:
+    src: "{{ sysmon_dir }}\\Sysmon.zip"
+    dest: "{{ sysmon_dir }}"
+    creates: "{{ sysmon_dir }}\\Sysmon64.exe"
+
+- name: Download sysmon-modular config (keeps EID 10 LSASS access, 13 Run keys, 22 DNS)
+  ansible.windows.win_get_url:
+    url: "{{ sysmon_config_url }}"
+    dest: "{{ sysmon_dir }}\\sysmonconfig.xml"
+    force: true
+
+- name: Is Sysmon installed?
+  ansible.windows.win_service_info:
+    name: Sysmon64
+  register: sysmon_svc
+
+- name: Install Sysmon
+  ansible.windows.win_command: '"{{ sysmon_dir }}\Sysmon64.exe" -accepteula -i "{{ sysmon_dir }}\sysmonconfig.xml"'
+  when: not sysmon_svc.exists
+
+- name: Update Sysmon config
+  ansible.windows.win_command: '"{{ sysmon_dir }}\Sysmon64.exe" -c "{{ sysmon_dir }}\sysmonconfig.xml"'
+  when: sysmon_svc.exists
+  changed_when: false

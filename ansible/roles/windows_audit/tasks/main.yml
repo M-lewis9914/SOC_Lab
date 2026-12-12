@@ -1,0 +1,62 @@
+- name: Enable the audit subcategories the detections need
+  ansible.windows.win_command: auditpol /set /subcategory:"{{ item.name }}" {{ item.flags }}
+  loop:
+    - { name: "Logon", flags: "/success:enable /failure:enable" }
+    - { name: "User Account Management", flags: "/success:enable /failure:enable" }
+    - { name: "Security Group Management", flags: "/success:enable" }
+    - { name: "Process Creation", flags: "/success:enable" }
+    - { name: "Other Object Access Events", flags: "/success:enable" }
+  changed_when: false
+
+- name: PowerShell script block logging (Event 4104)
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Windows\PowerShell\ScriptBlockLogging
+    name: EnableScriptBlockLogging
+    data: 1
+    type: dword
+
+- name: Include command lines in 4688
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System\Audit
+    name: ProcessCreationIncludeCmdLine_Enabled
+    data: 1
+    type: dword
+
+- name: Remote admin rights for local accounts over WinRM (needed by Ansible's ansible_svc and the lab attack path)
+  ansible.windows.win_regedit:
+    path: HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System
+    name: LocalAccountTokenFilterPolicy
+    data: 1
+    type: dword
+
+- name: LAB - no account lockout (so the brute-force demo is repeatable)
+  ansible.windows.win_command: net accounts /lockoutthreshold:0
+  changed_when: false
+
+- name: LAB - weak, over-privileged user (the attack path)
+  ansible.windows.win_user:
+    name: "{{ lab_weak_user }}"
+    password: "{{ lab_weak_password }}"
+    password_never_expires: true
+    groups: [Administrators, Users]
+    groups_action: add
+    state: present
+
+- name: LAB - WinRM HTTP listener reachable from the ATTACK segment ("exposed management service")
+  ansible.windows.win_shell: |
+    if (-not (Get-ChildItem WSMan:\localhost\Listener | Where-Object { $_.Keys -contains 'Transport=HTTP' })) {
+      winrm quickconfig -quiet
+    }
+  changed_when: false
+
+- name: LAB - allow WinRM 5985 and SMB from the attack subnet
+  community.windows.win_firewall_rule:
+    name: "LAB attack surface {{ item }}"
+    localport: "{{ item }}"
+    action: allow
+    direction: in
+    protocol: tcp
+    remoteip: "{{ attack_subnet }}"
+    state: present
+    enabled: true
+  loop: ["5985", "445"]

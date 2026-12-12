@@ -1,0 +1,18 @@
+vars:
+  address-groups:
+    HOME_NET: "[10.20.0.0/24]"
+    EXTERNAL_NET: "!$HOME_NET"
+af-packet:
+  - interface: "{{ suricata_interface }}"
+    cluster-id: 99
+    cluster-type: cluster_flow
+    defrag: yes
+outputs:
+  - eve-log:
+      enabled: yes
+      filetype: regular
+      filename: eve.json
+      types:
+        - alert
+        - ssh
+        - dns

@@ -1,0 +1,6 @@
+id: B2
+name: 'Admin maintenance script with -WindowStyle Hidden -ExecutionPolicy Bypass -File (old code: CRITICAL)'
+kind: benign
+live_script: benign.sh
+expect:
+  max_severity: none

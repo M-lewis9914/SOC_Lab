@@ -1,0 +1,48 @@
+- name: Reset Windows victim
+  hosts: windows
+  gather_facts: false
+  tasks:
+    - name: Remove accounts created by scenarios
+      ansible.windows.win_user:
+        name: "{{ item }}"
+        state: absent
+      loop: [backup_admin, svc_update, svc_backup]
+
+    - name: Ensure the weak lab user exists, is enabled and is local admin
+      ansible.windows.win_user:
+        name: "{{ lab_weak_user }}"
+        password: "{{ lab_weak_password }}"
+        account_disabled: false
+        update_password: always
+        state: present
+
+    - name: Lab misconfiguration - weak user is a local admin
+      ansible.windows.win_group_membership:
+        name: Administrators
+        members: ["{{ lab_weak_user }}"]
+        state: present
+
+    - name: Remove S7 persistence
+      ansible.windows.win_shell: |
+        schtasks.exe /delete /tn "OneDrive Updater" /f 2>$null
+        Get-ChildItem 'Registry::HKEY_USERS' | ForEach-Object {
+          Remove-ItemProperty -Path "Registry::$($_.Name)\Software\Microsoft\Windows\CurrentVersion\Run" -Name Updater -ErrorAction SilentlyContinue }
+        Remove-Item C:\Users\Public\Downloads\eicar.com -Force -ErrorAction SilentlyContinue
+      changed_when: false
+
+- name: Flush the OPNsense block list
+  hosts: control
+  gather_facts: false
+  tasks:
+    - name: alias_util flush
+      ansible.builtin.uri:
+        url: "{{ opnsense_url }}/api/firewall/alias_util/flush/{{ opnsense_alias }}"
+        method: POST
+        user: "{{ opnsense_api_key }}"
+        password: "{{ opnsense_api_secret }}"
+        force_basic_auth: true
+        body_format: json
+        body: {}
+        validate_certs: false
+      register: flush
+      failed_when: flush.status not in [200]
