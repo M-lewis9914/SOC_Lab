@@ -1,9 +1,9 @@
-FROM python:3.12-slim AS build
+FROM python:3.13-slim AS build
 WORKDIR /w
 COPY requirements.txt .
 RUN pip wheel --no-cache-dir --wheel-dir /wheels -r requirements.txt
 
-FROM python:3.12-slim
+FROM python:3.13-slim
 RUN useradd --create-home --uid 10001 soc && mkdir -p /app/data/reports && chown -R soc /app/data
 WORKDIR /app
 COPY --from=build /wheels /wheels
