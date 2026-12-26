@@ -1,4 +1,4 @@
-FROM python:3.12-slim
+FROM python:3.15-slim
 RUN apt-get update && apt-get upgrade -y && apt-get install -y --no-install-recommends openssh-client sshpass && rm -rf /var/lib/apt/lists/* \
  && useradd --create-home --uid 10002 responder
 WORKDIR /app
